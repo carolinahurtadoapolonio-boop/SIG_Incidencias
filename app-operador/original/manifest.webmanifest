@@ -1,0 +1,42 @@
+{
+  "name": "Incidencias Urbanas · SOBSE",
+  "short_name": "Incidencias",
+  "description": "Captura en campo, atención y seguimiento de incidencias urbanas de la Secretaría de Obras y Servicios de la Ciudad de México.",
+  "id": "./",
+  "start_url": "./#/campo",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#FFF8FA",
+  "theme_color": "#C8156E",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "categories": ["government", "utilities", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Levantar incidencia",
+      "short_name": "Campo",
+      "url": "./#/campo",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Área de control",
+      "short_name": "Despacho",
+      "url": "./#/despacho",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Centro de mando",
+      "short_name": "Mando",
+      "url": "./#/mando",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

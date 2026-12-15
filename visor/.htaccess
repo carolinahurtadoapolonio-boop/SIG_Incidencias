@@ -1,0 +1,33 @@
+Options -Indexes
+AddDefaultCharset UTF-8
+
+# MIME type correcto para GeoJSON
+AddType application/geo+json .geojson
+
+# Comprimir transferencia (excluir GeoJSON — DEFLATE parcial puede truncar respuestas grandes)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+  <FilesMatch "\.geojson$">
+    SetEnv no-gzip 1
+    SetEnv dont-vary 1
+  </FilesMatch>
+</IfModule>
+
+# Caché para assets estáticos
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType application/javascript  "access plus 7 days"
+  ExpiresByType text/css                "access plus 7 days"
+  ExpiresByType image/png               "access plus 30 days"
+  ExpiresByType application/json        "access plus 0 seconds"
+  ExpiresByType application/geo+json    "access plus 0 seconds"
+</IfModule>
+
+# CORS para el GeoJSON (fetch desde mismo origen o servidor externo)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(geojson|json)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+  </FilesMatch>
+</IfModule>

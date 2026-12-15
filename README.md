@@ -1,0 +1,71 @@
+# SIG Incidencias · SOBSE
+
+Este repositorio reúne los tres componentes del sistema de diagnóstico urbano:
+
+| Carpeta | Qué es | Dónde se publica |
+|---|---|---|
+| `visor/` | Visor web SIG-Diagnósticos (Leaflet): incidencias, bacheo y el levantamiento Merced 2000 | Hosting del visor (sitio estático) |
+| `app-operador/` | App "Incidencias Urbanas" para cuadrillas, Área de control y Centro de mando | `plataformasobse.info/INCIDENCIAS_URB/` |
+| `merced-2000-postgis/` | Script que marca los registros por revisar y genera el SQL para PostGIS | Base `sig_sobse`, esquema `DIAGNOSTICOS-INCIDENCIAS` |
+
+> **El repositorio debe ser privado.** El código de la app incluye la dirección de su API, y esa API todavía no pide contraseña.
+
+---
+
+## 1. Visor (`visor/`)
+
+Es un sitio estático: `index.html`, `app.js`, `style.css` y `data/`.
+
+- **Para probarlo en local:** `cd visor && python3 -m http.server 8000` y abrir http://127.0.0.1:8000
+- **Las fotos no están en el repositorio** porque pesan 1.6 GB. Se entregan aparte y van en:
+  - `visor/data/merced-2000/fotos/` (A, B, C) · 1.3 GB
+  - `visor/data/areas-fotos/` · 273 MB
+
+  Sin esas carpetas el visor funciona igual, pero las fichas aparecen sin fotografía.
+- Cuando se cambie `app.js` o `style.css`, hay que subir el número `?v=` en `index.html` para que los navegadores no usen la versión anterior.
+
+## 2. App del operador (`app-operador/`)
+
+La app viene **compilada**: no tenemos su código fuente. Las mejoras se aplican con scripts que reemplazan textos exactos dentro del archivo compilado. Si un reemplazo no se encuentra exactamente una vez, el script se detiene y no escribe nada.
+
+```
+original/  →  m1  →  m2  →  m3  →  m4 (= build/)
+```
+
+| Versión | Script | Qué agrega |
+|---|---|---|
+| m1 | `parches/parchar_iu.py` | Varios diagnósticos, Prioridad no obligatoria con "Existente", guardado sin señal (IndexedDB) |
+| m2 | `parches/parchar_m2.py` | Menos descargas, aviso que distingue sin señal / señal débil / error del servidor, registro de errores |
+| m3 | `parches/parchar_m3.py` | Herramienta de dibujo y medición (punto, línea, polígono, GeoJSON) |
+| m4 | `parches/parchar_m4.py` | Punto de ubicación que no se mueve, lista guardada en el teléfono (cada 60 min), fotos 1280 px, mapa más ligero |
+
+- **`build/`** es la versión m4 lista para publicar.
+- **Para crear una versión nueva:** copiar el script de la última versión, aplicarlo sobre la carpeta de esa versión, por ejemplo `python3 -I parches/parchar_m4.py <carpeta_m3> <carpeta_salida>`, y renombrar los archivos con el sufijo nuevo (`-m5`). Esto último evita que los teléfonos mezclen archivos viejos del caché.
+- **Pruebas** (Node + `npm install playwright-core`, con Chrome instalado): `prueba_offline.cjs`, `prueba_m2.cjs` y `prueba_m4.cjs`. Usan un servidor simulado (`mock_api.cjs`) y nunca escriben en producción. `prueba_m4.cjs` necesita un `lista.json`, que es la respuesta de `GET /reportes`, en la misma carpeta.
+
+### Cómo publicar en Hostinger
+
+1. Respaldar la carpeta `INCIDENCIAS_URB`.
+2. Subir el contenido de `build/` dentro de esa carpeta. **No borrar** los archivos de la versión anterior (`-m3`): los teléfonos que todavía tengan la app abierta los siguen usando.
+3. hPanel → CDN → **Purgar caché**.
+4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m4` en `<meta name="iu-version">`.
+
+### Pendientes del lado del servidor
+
+- Activar la compresión en Apache para la API: `AddOutputFilterByType DEFLATE application/json`. La lista de reportes bajaría de ~3.9 MB a ~0.25 MB.
+- Borrar los 340 reportes de demostración: respaldar `GET /reportes` y luego `POST /reportes/quitar-demo`.
+- Ponerle autenticación a la API.
+
+## 3. Merced 2000 → PostGIS (`merced-2000-postgis/`)
+
+- `merced_revision_postgis.py` lee `visor/data/merced-2000/merced_2000.geojson` y hace dos cosas:
+  - marca los registros dudosos (`REVISION`, `REVISION_MOTIVO`) y reescribe el GeoJSON y el CSV del visor;
+  - genera `merced_2000_postgis.sql`.
+- La ruta del visor está fija en el script (`~/Desktop/incidencias-v2`). Si el repositorio está en otro lugar, hay que ajustarla.
+- La tabla ya está cargada en `sig_sobse` › `DIAGNOSTICOS-INCIDENCIAS` › `INCIDENCIAS_merced_2000`. El SQL se puede volver a cargar sin perder lo marcado como `CORREGIDO` ni las `observaciones`.
+
+## Lo que **no** debe subirse
+
+- Contraseñas o cadenas de conexión a la base. La conexión se toma del `.env` de cada equipo, que nunca se sube.
+- Las fotos (ver la sección 1).
+- Descargas de `GET /reportes` (`lista.json`, `reportes*.json`), porque contienen nombres del personal.

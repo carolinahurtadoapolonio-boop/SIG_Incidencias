@@ -1,0 +1,34 @@
+# Fotos: se entregan aparte (1.6 GB)
+visor/data/merced-2000/fotos/
+visor/data/areas-fotos/
+
+# Datos del personal y credenciales
+lista.json
+reportes*.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencias
+node_modules/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos comprimidos
+*.zip
+
+# Respaldos y bases de datos locales
+backups/
+*.dump
+*.bak
+*.sqlite
+*.db
+
+# Archivos temporales
+*.log
+dist/
+build/

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>SIG-DIAGNÓSTICOS – SOBSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="icon" type="image/webp" href="logos/axosobse.webp" />
+  <link rel="stylesheet" href="style.css?v=27" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header id="header">
+    <div class="header-brand">
+      <img src="/web/assets/img/corazon-snfondo.png" alt="SOBSE" class="header-logo"
+           onerror="this.src='logos/policialogo.png'" />
+      <div class="header-titles">
+        <span class="header-title">SIG-DIAGNÓSTICOS</span>
+        <span class="header-sub">Secretaría de Obras y Servicios</span>
+      </div>
+    </div>
+
+    <!-- ── Mode tabs ─────────────────────────────────────────────── -->
+    <div class="header-mode-tabs" id="header-mode-tabs">
+      <button class="header-mode-tab" data-mode="incidencias">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <div class="hmt-info">
+          <span class="hmt-label">Incidencias</span>
+          <span class="hmt-count" id="hmt-count-inc">—</span>
+        </div>
+      </button>
+      <button class="header-mode-tab" data-mode="bacheo">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v5a2 2 0 0 1-2 2h-2"/><rect x="9" y="11" width="10" height="10" rx="1"/><line x1="14" y1="11" x2="14" y2="21"/></svg>
+        <div class="hmt-info">
+          <span class="hmt-label">Bacheo</span>
+          <span class="hmt-count" id="hmt-count-bac">—</span>
+        </div>
+      </button>
+      <button class="header-mode-tab" data-mode="merced">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="hmt-info">
+          <span class="hmt-label">Merced 2000</span>
+          <span class="hmt-count" id="hmt-count-mer">—</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="header-search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search-input" placeholder="Buscar vialidad o elemento…" autocomplete="off" spellcheck="false" />
+      <div id="search-dropdown" class="search-dropdown hidden"></div>
+    </div>
+
+    <nav class="header-nav">
+      <button class="nav-btn" data-panel="datos" title="Panel de datos" id="btn-nav-datos">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Datos</span>
+      </button>
+      <button class="nav-btn" data-panel="herramientas" title="Herramientas">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        <span>Herramientas</span>
+      </button>
+      <button class="nav-btn" data-panel="mas" title="Mapa base">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <span>Más</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ── Main (panel + mapa) ───────────────────────────────────────────── -->
+  <div id="main">
+
+    <!-- Botón minimizar/expandir panel — fuera del aside para no ser recortado -->
+    <button class="btn-panel-toggle" id="btn-panel-toggle" title="Minimizar panel">
+      <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+
+    <!-- ── Panel izquierdo: siempre visible ────────────────────────────── -->
+    <aside id="panel-datos">
+
+      <!-- Franja de color del modo activo -->
+      <div id="panel-mode-strip"></div>
+
+      <!-- Pull-to-refresh indicator -->
+      <div id="pull-indicator" class="pull-indicator hidden" aria-hidden="true">
+        <svg class="pull-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <span id="pull-text">Desliza para actualizar</span>
+      </div>
+
+      <!-- Botón cerrar — solo visible en móvil -->
+      <button class="btn-close-mobile" id="btn-close-datos" title="Cerrar panel">✕</button>
+
+      <!-- ── Vista: Datos (default) ──────────────────────────────────── -->
+      <div id="datos-view">
+
+        <!-- KPI block: resumen general -->
+        <div id="panel-kpi">
+          <div class="kpi-section-title">RESUMEN GENERAL</div>
+          <div class="kpi-numbers">
+            <div class="kpi-num kpi-num--main">
+              <span class="kpi-big" id="kpi-total">—</span>
+              <span class="kpi-lbl">registros totales</span>
+            </div>
+            <div class="kpi-num">
+              <span class="kpi-big" id="kpi-vias">—</span>
+              <span class="kpi-lbl">vialidades</span>
+            </div>
+          </div>
+          <div class="kpi-export-row">
+            <button id="btn-export-all-csv" class="kpi-export-btn kpi-export-btn--csv">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              CSV
+            </button>
+            <button id="btn-export-all-kmz" class="kpi-export-btn">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              KMZ
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros Alcaldía / Sector -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label class="filter-label">Alcaldía</label>
+            <select id="filter-alcaldia" class="filter-select">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Sector</label>
+            <select id="filter-sector" class="filter-select">
+              <option value="">Todos</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="panel-tabs">
+          <button class="tab active" data-tab="elemento">Por Elemento</button>
+          <button class="tab" data-tab="vialidad">Por Vialidad</button>
+          <button class="tab hidden" data-tab="potenciales">Áreas Pot.</button>
+        </div>
+
+        <!-- Tab: Por Elemento -->
+        <div id="tab-elemento" class="tab-body">
+          <div id="elemento-resumen" class="resumen-box hidden"></div>
+          <div class="el-bulk-actions">
+            <button id="btn-el-all-on"  class="el-bulk-btn">Encender todo</button>
+            <button id="btn-el-all-off" class="el-bulk-btn">Apagar todo</button>
+          </div>
+          <div id="list-elemento"></div>
+        </div>
+
+        <!-- Tab: Por Vialidad -->
+        <div id="tab-vialidad" class="tab-body hidden">
+          <div class="search-box">
+            <input type="text" id="vialidad-search" placeholder="Buscar vialidad…" />
+          </div>
+          <div id="vialidad-resumen" class="resumen-box hidden"></div>
+          <div id="list-vialidad"></div>
+        </div>
+
+        <!-- Tab: Áreas Potenciales -->
+        <div id="tab-potenciales" class="tab-body hidden">
+          <div class="areas-view-header">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1AAB6D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 18 20 6 20 2 8.5"/><circle cx="12" cy="12" r="3"/></svg>
+            <div>
+              <div class="areas-view-title">Áreas Potenciales</div>
+              <div class="areas-view-sub">Zonas de intervención prioritaria</div>
+            </div>
+          </div>
+          <div id="areas-kpi" class="areas-kpi-block"></div>
+          <div class="el-bulk-actions">
+            <button id="btn-areas-toggle" class="el-bulk-btn areas-toggle-btn">Ocultar capa</button>
+          </div>
+          <div class="search-box">
+            <input type="text" id="areas-search" placeholder="Buscar vialidad…" />
+          </div>
+          <div id="list-potenciales"></div>
+        </div>
+
+      </div><!-- #datos-view -->
+
+      <!-- ── Vista: Bacheo ────────────────────────────────────────────── -->
+      <div id="bacheo-view" class="hidden">
+        <div id="bacheo-vialidad-resumen" class="resumen-box hidden"></div>
+        <div id="bacheo-filter-cards"></div>
+      </div>
+
+      <!-- ── Vista: Detalle de elemento ──────────────────────────────── -->
+      <div id="detalle-view" class="hidden">
+        <div class="detalle-view-head">
+          <button id="btn-volver" class="btn-volver">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
+            Regresar
+          </button>
+        </div>
+        <div id="detalle-body" class="detalle-scroll"></div>
+      </div>
+
+      <!-- ── Footer: subir archivo ──────────────────────────────────── -->
+      <div id="panel-upload-footer"></div>
+
+    </aside><!-- #panel-datos -->
+
+    <!-- ── Mapa ─────────────────────────────────────────────────────────── -->
+    <div id="map-wrap">
+      <div id="map"></div>
+
+      <!-- Loading -->
+      <div id="loading">
+        <div class="spinner"></div>
+        <p>Cargando vialidades…</p>
+      </div>
+
+      <!-- Stats pill -->
+      <div id="stats-pill">
+        <span id="stats-text">…</span>
+        <button id="btn-clear-filter" class="hidden" title="Limpiar filtros">✕ Limpiar</button>
+      </div>
+
+      <!-- Leyenda de tipos de elemento -->
+      <div id="map-legend" class="map-legend hidden">
+        <div class="map-legend-title" id="legend-title">Tipo de elemento</div>
+        <div id="map-legend-items"></div>
+      </div>
+
+      <!-- Botón límite CDMX -->
+      <button id="btn-limite" class="btn-limite limite-on" title="Ocultar límite CDMX">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <polyline points="9 9 12 6 15 9"/>
+          <line x1="12" y1="6" x2="12" y2="14"/>
+        </svg>
+        <span>Límite CDMX</span>
+      </button>
+
+      <!-- Dark mode toggle -->
+      <button id="btn-dark-mode" title="Modo oscuro / claro">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun"  viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+
+      <!-- GPS ubicación del operador -->
+      <button id="btn-gps" title="Mi ubicación GPS">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/><circle cx="12" cy="12" r="9" stroke-dasharray="4 2" stroke-width="1.5" opacity=".5"/></svg>
+      </button>
+
+      <!-- Measurement info -->
+      <div id="measure-info" class="hidden">
+        <span id="measure-value"></span>
+        <button id="btn-measure-finish" class="btn-sm btn-primary">Finalizar</button>
+        <button id="btn-measure-cancel" class="btn-sm btn-ghost">Cancelar</button>
+      </div>
+
+    </div>
+
+    <!-- ── Panel overlay: Herramientas ──────────────────────────────────── -->
+    <aside id="panel-herramientas" class="panel-overlay hidden">
+      <div class="panel-head">
+        <h2>Herramientas</h2>
+        <p class="panel-sub">Medición, dibujo y análisis espacial</p>
+        <button class="btn-close" data-close="herramientas">✕</button>
+      </div>
+
+      <div class="tool-group">
+        <h3 class="tool-group-title">SELECCIÓN Y MEDICIÓN</h3>
+        <div class="tool-grid">
+          <button class="tool-card active" data-tool="select">
+            <div class="tool-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <strong>Seleccionar</strong>
+            <small>Abrir ficha de elemento</small>
+          </button>
+          <button class="tool-card" data-tool="medirdistancia">
+            <div class="tool-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/><path d="M7 7l-5 5 5 5"/><path d="M17 7l5 5-5 5"/></svg>
+            </div>
+            <strong>Medir distancia</strong>
+            <small>Trazo acumulado</small>
+          </button>
+          <button class="tool-card" data-tool="medirarea">
+            <div class="tool-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/></svg>
+            </div>
+            <strong>Medir área</strong>
+            <small>Superficie en m² / ha</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <h3 class="tool-group-title">DIBUJO</h3>
+        <div class="tool-grid">
+          <button class="tool-card" data-tool="punto">
+            <div class="tool-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>
+            </div>
+            <strong>Punto</strong>
+            <small>Marcador de referencia</small>
+          </button>
+          <button class="tool-card" data-tool="linea">
+            <div class="tool-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 Q8 4 12 12 Q16 20 21 7"/></svg>
+            </div>
+            <strong>Línea</strong>
+            <small>Trazo lineal</small>
+          </button>
+          <button class="tool-card" data-tool="poligono">
+            <div class="tool-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 20 9 17 19 7 19 4 9"/></svg>
+            </div>
+            <strong>Polígono</strong>
+            <small>Área de intervención</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <button id="btn-clear-drawings" class="btn-block btn-ghost">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          Limpiar dibujos y mediciones
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Panel overlay: Más (basemaps) ────────────────────────────────── -->
+    <aside id="panel-mas" class="panel-overlay hidden">
+      <div class="panel-head">
+        <h2>Más</h2>
+        <p class="panel-sub">Mapa base y vista de referencia</p>
+        <button class="btn-close" data-close="mas">✕</button>
+      </div>
+      <div class="panel-body">
+        <h3 class="tool-group-title">BASE MAP</h3>
+        <div id="basemap-list">
+          <button class="basemap-btn" data-bm="topografico">
+            <div class="bm-thumb" style="background:linear-gradient(135deg,#e8d5b0 50%,#c4a882 50%)"></div>
+            <div><strong>Topográfico</strong><small>Contexto de relieve y red vial</small></div>
+          </button>
+          <button class="basemap-btn" data-bm="satelital">
+            <div class="bm-thumb" style="background:linear-gradient(135deg,#2d4a3e 50%,#1a2e1e 50%)"></div>
+            <div><strong>Satelital</strong><small>Imagery ESRI para inspección visual</small></div>
+          </button>
+
+            
+          
+          <button class="basemap-btn" data-bm="dark">
+            <div class="bm-thumb" style="background:linear-gradient(135deg,#1a1a2e 50%,#16213e 50%)"></div>
+            <div><strong>Dark</strong><small>Contraste alto para capas operativas</small></div>
+          </button>
+          <button class="basemap-btn" data-bm="osm">
+            <div class="bm-thumb" style="background:linear-gradient(135deg,#c8e6c9 50%,#a5d6a7 50%)"></div>
+            <div><strong>OSM</strong><small>Base limpia para operación diaria</small></div>
+          </button>
+          <button class="basemap-btn active" data-bm="minimalista">
+            <div class="bm-thumb" style="background:linear-gradient(135deg,#f5f5f5 50%,#e0e0e0 50%)"></div>
+            <div><strong>Minimalista</strong><small>Fondo claro para capas operativas</small></div>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div><!-- #main -->
+  <!-- ── Barra de modos móvil (solo visible en ≤768px) ───────────────────── -->
+  <div id="mobile-mode-bar">
+    <button class="mob-mode-btn" data-mode="incidencias">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span class="mob-mode-label">Incidencias</span>
+      <em class="mob-mode-count" id="mob-count-inc">—</em>
+      <span class="mob-badge hidden" id="mob-badge-inc"></span>
+    </button>
+    <button class="mob-mode-btn" data-mode="bacheo">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v5a2 2 0 0 1-2 2h-2"/><rect x="9" y="11" width="10" height="10" rx="1"/><line x1="14" y1="11" x2="14" y2="21"/></svg>
+      <span class="mob-mode-label">Bacheo</span>
+      <em class="mob-mode-count" id="mob-count-bac">—</em>
+      <span class="mob-badge hidden" id="mob-badge-bac"></span>
+    </button>
+    <button class="mob-mode-btn" data-mode="merced">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span class="mob-mode-label">Merced 2000</span>
+      <em class="mob-mode-count" id="mob-count-mer">—</em>
+      <span class="mob-badge hidden" id="mob-badge-mer"></span>
+    </button>
+  </div>
+
+</div><!-- #app -->
+
+<input type="file" id="file-upload-input" accept=".json,.geojson" style="display:none">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js?v=48"></script>
+</body>
+</html>
