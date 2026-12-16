@@ -14,11 +14,9 @@ const foto = r => !!(r.foto_panoramica || r.foto_detalle || (r.fotos_adicionales
   const cuenta = async et => Number((await pg.getByRole('tab', { name: new RegExp('^' + et) }).innerText()).replace(/\D/g, ''));
   const todos = [...GAEL, ...LISTA];
   await pg.getByRole('tab', { name: /^Todas/ }).click();
-  ver('Datos: ya no tiene la opción «Sin foto»', !(await pg.getByLabel('Datos').locator('option').allInnerTexts()).some(o => /sin foto/i.test(o)));
-  await pg.getByLabel('Datos').selectOption('sindx'); await z(800);
-  ver('Datos: sin diagnóstico', await cuenta('Todas') === todos.filter(r => !r.dano && !r.tipo_otro).length, `${await cuenta('Todas')} vs ${todos.filter(r => !r.dano && !r.tipo_otro).length}`);
-  await pg.getByLabel('Datos').selectOption('revisar'); await z(800);
-  ver('Datos: por revisar', await cuenta('Todas') === todos.filter(r => /por revisar/i.test(r.descripcion || '')).length, String(await cuenta('Todas')));
+  
+  await pg.getByLabel('Datos').selectOption('sininfo'); await z(800);
+  ver('Datos: sin información', await cuenta('Todas') === todos.filter(r => !r.tipo || !(r.dano || r.tipo_otro) || !(r.calle || '').trim()).length, String(await cuenta('Todas')));
   await pg.screenshot({ path: S + '1_filtro.png' });
   // editar un reporte sin atender de la app
   await pg.getByRole('button', { name: /^Limpiar/ }).click(); await pg.getByLabel('Origen').selectOption('app'); await pg.getByRole('tab', { name: /^Sin atender/ }).click(); await z(800);
@@ -52,7 +50,7 @@ const foto = r => !!(r.foto_panoramica || r.foto_detalle || (r.fotos_adicionales
   await pg.getByRole('tab', { name: /^Todas/ }).click(); await pg.getByLabel('Buscar').fill(folio); await z(800);
   ver('Eliminado ya no aparece en la lista', await cuenta('Todas') === 0);
   // histórico GAEL sin diagnóstico: completar
-  await pg.getByRole('button', { name: /^Limpiar/ }).click(); await pg.getByLabel('Datos').selectOption('sindx'); await pg.getByLabel('Origen').selectOption('his'); await z(1000);
+  await pg.getByRole('button', { name: /^Limpiar/ }).click(); await pg.getByLabel('Datos').selectOption('sininfo'); await pg.getByLabel('Origen').selectOption('his'); await z(1000);
   await pg.locator('aside[aria-label="Lista de reportes"] button[type=button]').first().click(); await z(1500);
   const hf = ((await pg.locator('[role=dialog]').innerText()).match(/HIS-[A-Z]+-\d{8}-[A-C]\d{4}/) || [])[0];
   await pg.locator('[role=dialog]').getByRole('button', { name: 'Editar información' }).click(); await z(400);

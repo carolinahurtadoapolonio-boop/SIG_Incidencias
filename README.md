@@ -29,7 +29,7 @@ Es un sitio estático: `index.html`, `app.js`, `style.css` y `data/`.
 La app viene **compilada**: no tenemos su código fuente. Las mejoras se aplican con scripts que reemplazan textos exactos dentro del archivo compilado. Si un reemplazo no se encuentra exactamente una vez, el script se detiene y no escribe nada.
 
 ```
-original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m8  →  m9  →  m10  →  m11 (= build/)
+original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m8  →  m9  →  m10  →  m11  →  m12 (= build/)
 ```
 
 | Versión | Script | Qué agrega |
@@ -45,8 +45,9 @@ original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m
 | m9 | `parches/parchar_m9.py` | Área de control: si al filtrar la pestaña de estado queda en 0 pero hay resultados en otras, pasa sola a *Todas* y lo avisa (p. ej. brigadas GAEL, todas cerradas) |
 | m10 | `parches/parchar_m10.py` + `parches/iu_m10_extra.js` | Área de control: filtro **Datos** (sin diagnóstico, sin descripción, «Por revisar», incompletos, completos) y en cada reporte **Completar o corregir**: editar información con el catálogo, subir fotos/videos (el servidor no acepta PDF) y eliminar (se oculta como DEMO con `eliminado.dispositivo_original`; no usar *quitar-demo*, o los celulares los vuelven a subir) |
 | m11 | `parches/parchar_m11.py` | Mapa más ligero para iPhone (mapa a cuadros, parpadeo, calentamiento): cuadros sin filtro sepia ni `mix-blend-mode: plus-lighter`, capa de puntos con margen 0.1 (−45% de memoria gráfica), sin descargar cuadros durante el zoom y 1 fila de cuadros fuera de pantalla. Medición: `prueba_m11_peso_mapa.cjs` |
+| m12 | `parches/parchar_m12.py` + `parches/iu_m12_import.js` | Área de control: **Importar** incidencias desde Excel (.xlsx) o CSV con plantilla y catálogo descargables, revisión fila por fila y alta como `SOBSE-IMPORTACION`; filtro **Datos** = Sin foto · Sin información (falta elemento, diagnóstico o vialidad) · Sin foto ni información; **Origen** = App de campo · Importadas · Merced 2000 (A, B y C) · Merced 2000 A/B/C. Prueba: `prueba_m12.cjs` con `parches/datos_prueba/` |
 
-- **`build/`** es la versión m11 lista para publicar (la publicada en Hostinger al 16/12/2026 es la m8).
+- **`build/`** es la versión m12 lista para publicar (la publicada en Hostinger al 16/12/2026 es la m8).
 - **Para crear una versión nueva:** copiar el script de la última versión, aplicarlo sobre la carpeta de esa versión, por ejemplo `python3 -I parches/parchar_m4.py <carpeta_m3> <carpeta_salida>`, y renombrar los archivos con el sufijo nuevo (`-m6`). Esto último evita que los teléfonos mezclen archivos viejos del caché.
 - **Pruebas** (Node + `npm install playwright-core`, con Chrome instalado): `prueba_offline.cjs`, `prueba_m2.cjs`, `prueba_m4.cjs`, `prueba_m5.cjs`, `prueba_m9.cjs` (Área de control m6–m9), `prueba_m10.cjs` (editar, fotos, eliminar) y `prueba_m8.cjs` (ubicación en campo). Usan un servidor simulado (`mock_api.cjs`) y nunca escriben en producción. `prueba_m4.cjs` y `prueba_m5.cjs` necesitan un `lista.json`, que es la respuesta de `GET /reportes`, en la misma carpeta.
 
@@ -55,7 +56,7 @@ original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m
 1. Respaldar la carpeta `INCIDENCIAS_URB`.
 2. Subir el contenido de `build/` dentro de esa carpeta. **No borrar** los archivos de la versión anterior (`-m3`, `-m4`): los teléfonos que todavía tengan la app abierta los siguen usando.
 3. hPanel → CDN → **Purgar caché**.
-4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m11` en `<meta name="iu-version">`.
+4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m12` en `<meta name="iu-version">`.
 
 ### Pendientes del lado del servidor
 

@@ -61,7 +61,7 @@ for f in feats:
     iso = utc.strftime('%Y-%m-%dT%H:%M:%S.000Z')
     folio = f"HIS-{sig}-{local:%Y%m%d}-{brig}{int(p['ID_ORIG']):04d}"
     funcionario = f"Merced 2000 {brig}"
-    notas = [f"Histórico GAEL · Merced 2000 · registro {p['ID']}"]
+    notas = [f"Merced 2000 {brig} · registro {p['ID']}"]
     if p.get('DIAGNOSTICO_ORIG') and n(p['DIAGNOSTICO_ORIG']) != n(dano and C[dano]['label']): notas.append(f"Capturado como: {p['DIAGNOSTICO_ORIG']}")
     if not dano: notas.append('Sin diagnóstico en el levantamiento')
     if p.get('NOTAS'): notas.append(f"Notas de la brigada: {p['NOTAS']}")
@@ -80,7 +80,7 @@ for f in feats:
          'foto_panoramica': '', 'foto_detalle': '', 'fotos_adicionales': [], 'estatus': 'cerrado',
          'atencion': {'estado': 'cerrado', 'canalizaciones': [], 'cerrado_en': iso, 'motivo_cierre': 'inventario' if inventario else 'historico',
                       'verificacion': {'medio': 'no_aplica'},
-                      'bitacora': [{'fecha': iso, 'rol': 'capturista', 'usuario': funcionario, 'accion': 'Levantado en campo (GAEL · Merced 2000)', 'detalle': folio},
+                      'bitacora': [{'fecha': iso, 'rol': 'capturista', 'usuario': funcionario, 'accion': 'Levantado en campo (Merced 2000)', 'detalle': folio},
                                    {'fecha': iso, 'rol': 'capturista', 'usuario': 'Carga histórica',
                                     'accion': 'Registrado como inventario: elemento existente, sin daño' if inventario else 'Cargado como registro histórico (levantamiento previo)'}]},
          '_foto_local': p['FOTO']}
