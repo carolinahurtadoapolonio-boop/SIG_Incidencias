@@ -60,7 +60,7 @@ for f in feats:
     local = utc - dt.timedelta(hours=6)
     iso = utc.strftime('%Y-%m-%dT%H:%M:%S.000Z')
     folio = f"HIS-{sig}-{local:%Y%m%d}-{brig}{int(p['ID_ORIG']):04d}"
-    funcionario = f"Brigada {brig} · {BRIGADA[brig]} (GAEL)"
+    funcionario = f"Merced 2000 {brig}"
     notas = [f"Histórico GAEL · Merced 2000 · registro {p['ID']}"]
     if p.get('DIAGNOSTICO_ORIG') and n(p['DIAGNOSTICO_ORIG']) != n(dano and C[dano]['label']): notas.append(f"Capturado como: {p['DIAGNOSTICO_ORIG']}")
     if not dano: notas.append('Sin diagnóstico en el levantamiento')
