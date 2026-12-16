@@ -1,5 +1,5 @@
 """Incidencias Urbanas m10, sobre m9: en el Área de control
-- Filtro "Datos": sin foto, sin diagnóstico, sin descripción, «Por revisar», falta cualquier dato, completos.
+- Filtro "Datos": sin diagnóstico, sin descripción, «Por revisar», falta cualquier dato, completos.
 - En cada reporte, sección "Completar o corregir": editar información (catálogo, prioridad, medidas, vialidad,
   referencia, descripción), subir fotos/videos (el servidor no acepta PDF) y eliminar (queda oculto como DEMO,
   con eliminado.dispositivo_original, para que ningún celular lo vuelva a subir).

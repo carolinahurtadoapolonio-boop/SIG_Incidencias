@@ -14,8 +14,7 @@ const foto = r => !!(r.foto_panoramica || r.foto_detalle || (r.fotos_adicionales
   const cuenta = async et => Number((await pg.getByRole('tab', { name: new RegExp('^' + et) }).innerText()).replace(/\D/g, ''));
   const todos = [...GAEL, ...LISTA];
   await pg.getByRole('tab', { name: /^Todas/ }).click();
-  await pg.getByLabel('Datos').selectOption('sinfoto'); await z(800);
-  ver('Datos: sin foto', await cuenta('Todas') === todos.filter(r => !foto(r)).length, `${await cuenta('Todas')} vs ${todos.filter(r => !foto(r)).length}`);
+  ver('Datos: ya no tiene la opción «Sin foto»', !(await pg.getByLabel('Datos').locator('option').allInnerTexts()).some(o => /sin foto/i.test(o)));
   await pg.getByLabel('Datos').selectOption('sindx'); await z(800);
   ver('Datos: sin diagnóstico', await cuenta('Todas') === todos.filter(r => !r.dano && !r.tipo_otro).length, `${await cuenta('Todas')} vs ${todos.filter(r => !r.dano && !r.tipo_otro).length}`);
   await pg.getByLabel('Datos').selectOption('revisar'); await z(800);
