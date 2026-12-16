@@ -35,3 +35,6 @@ build/
 # Excepción: la app compilada lista para publicar sí va en el repositorio
 !app-operador/build/
 !app-operador/build/**
+
+# Bitácora local de la carga histórica (URLs de fotos subidas)
+historico-gael/subidos.json
