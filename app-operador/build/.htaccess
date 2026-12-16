@@ -1,0 +1,6 @@
+# Incidencias Urbanas: que index.html, sw.js y el manifiesto no se queden en caché (el navegador revalida con ETag).
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|sw\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
