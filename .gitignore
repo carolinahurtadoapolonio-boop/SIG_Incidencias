@@ -32,3 +32,6 @@ backups/
 *.log
 dist/
 build/
+# Excepción: la app compilada lista para publicar sí va en el repositorio
+!app-operador/build/
+!app-operador/build/**

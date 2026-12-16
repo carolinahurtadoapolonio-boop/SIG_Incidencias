@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="iu-version" content="mejoras-m5 (catálogo de elementos 15/12/2026)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Incidencias Urbanas · Secretaría de Obras y Servicios · Ciudad de México</title>
+    <meta name="description" content="Captura en campo, atención y seguimiento de incidencias urbanas de la Secretaría de Obras y Servicios del Gobierno de la Ciudad de México." />
+    <meta property="og:title" content="Incidencias Urbanas · Secretaría de Obras y Servicios · Ciudad de México" />
+    <meta property="og:description" content="Captura en campo, atención y seguimiento de incidencias urbanas de la Secretaría de Obras y Servicios del Gobierno de la Ciudad de México." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- PWA: instalación como app en Android, iOS y escritorio -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#C8156E" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+
+    <!-- iOS: "Agregar a pantalla de inicio" no lee manifest.json, necesita estas etiquetas -->
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Incidencias" />
+
+    <!-- Android/Chrome -->
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Teselas del mapa (Screen1Map): adelanta la conexión para que la primera tesela no espere el handshake -->
+    <link rel="preconnect" href="https://a.tile.openstreetmap.org">
+    <link rel="preconnect" href="https://b.tile.openstreetmap.org">
+    <link rel="preconnect" href="https://c.tile.openstreetmap.org">
+    <script src="./assets/iu-mejoras-m5.js"></script>
+    <script src="./assets/iu-herramientas-m5.js"></script>
+    <script type="module" crossorigin src="./assets/index-BBcNN96M-m5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CG-A8-aR.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased font-sans">
+    <div id="root"></div>
+  </body>
+</html>
+

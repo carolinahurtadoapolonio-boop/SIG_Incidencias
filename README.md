@@ -29,7 +29,7 @@ Es un sitio estático: `index.html`, `app.js`, `style.css` y `data/`.
 La app viene **compilada**: no tenemos su código fuente. Las mejoras se aplican con scripts que reemplazan textos exactos dentro del archivo compilado. Si un reemplazo no se encuentra exactamente una vez, el script se detiene y no escribe nada.
 
 ```
-original/  →  m1  →  m2  →  m3  →  m4 (= build/)
+original/  →  m1  →  m2  →  m3  →  m4  →  m5 (= build/)
 ```
 
 | Versión | Script | Qué agrega |
@@ -38,23 +38,32 @@ original/  →  m1  →  m2  →  m3  →  m4 (= build/)
 | m2 | `parches/parchar_m2.py` | Menos descargas, aviso que distingue sin señal / señal débil / error del servidor, registro de errores |
 | m3 | `parches/parchar_m3.py` | Herramienta de dibujo y medición (punto, línea, polígono, GeoJSON) |
 | m4 | `parches/parchar_m4.py` | Punto de ubicación que no se mueve, lista guardada en el teléfono (cada 60 min), fotos 1280 px, mapa más ligero |
+| m5 | `parches/parchar_m5.py` | Catálogo nuevo del Excel (`catalogo/`) y campo **Estructura**; los diagnósticos que salen del catálogo se siguen mostrando en los reportes viejos |
 
-- **`build/`** es la versión m4 lista para publicar.
-- **Para crear una versión nueva:** copiar el script de la última versión, aplicarlo sobre la carpeta de esa versión, por ejemplo `python3 -I parches/parchar_m4.py <carpeta_m3> <carpeta_salida>`, y renombrar los archivos con el sufijo nuevo (`-m5`). Esto último evita que los teléfonos mezclen archivos viejos del caché.
-- **Pruebas** (Node + `npm install playwright-core`, con Chrome instalado): `prueba_offline.cjs`, `prueba_m2.cjs` y `prueba_m4.cjs`. Usan un servidor simulado (`mock_api.cjs`) y nunca escriben en producción. `prueba_m4.cjs` necesita un `lista.json`, que es la respuesta de `GET /reportes`, en la misma carpeta.
+- **`build/`** es la versión m5 lista para publicar (la publicada en Hostinger al 16/12/2026 es la m3).
+- **Para crear una versión nueva:** copiar el script de la última versión, aplicarlo sobre la carpeta de esa versión, por ejemplo `python3 -I parches/parchar_m4.py <carpeta_m3> <carpeta_salida>`, y renombrar los archivos con el sufijo nuevo (`-m6`). Esto último evita que los teléfonos mezclen archivos viejos del caché.
+- **Pruebas** (Node + `npm install playwright-core`, con Chrome instalado): `prueba_offline.cjs`, `prueba_m2.cjs`, `prueba_m4.cjs` y `prueba_m5.cjs`. Usan un servidor simulado (`mock_api.cjs`) y nunca escriben en producción. `prueba_m4.cjs` y `prueba_m5.cjs` necesitan un `lista.json`, que es la respuesta de `GET /reportes`, en la misma carpeta.
 
 ### Cómo publicar en Hostinger
 
 1. Respaldar la carpeta `INCIDENCIAS_URB`.
-2. Subir el contenido de `build/` dentro de esa carpeta. **No borrar** los archivos de la versión anterior (`-m3`): los teléfonos que todavía tengan la app abierta los siguen usando.
+2. Subir el contenido de `build/` dentro de esa carpeta. **No borrar** los archivos de la versión anterior (`-m3`, `-m4`): los teléfonos que todavía tengan la app abierta los siguen usando.
 3. hPanel → CDN → **Purgar caché**.
-4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m4` en `<meta name="iu-version">`.
+4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m5` en `<meta name="iu-version">`.
 
 ### Pendientes del lado del servidor
 
 - Activar la compresión en Apache para la API: `AddOutputFilterByType DEFLATE application/json`. La lista de reportes bajaría de ~3.9 MB a ~0.25 MB.
 - Borrar los 340 reportes de demostración: respaldar `GET /reportes` y luego `POST /reportes/quitar-demo`.
 - Ponerle autenticación a la API.
+
+### Catálogo de elementos (`catalogo/`)
+
+El Excel `CATALOGO DE ELEMENTOS DIAGNOSTICO URBANO INTEGRAL.xlsx` es la fuente del catálogo de la app. Cuando Geomática mande una versión nueva:
+
+1. `python parches/catalogo_excel_a_app.py catalogo/<excel>.xlsx <catalogo_actual.json> parches/catalogo_m5.json`. Requiere `openpyxl`. El catálogo actual se extrae del bundle publicado.
+2. El script conserva el id interno de cada elemento o diagnóstico que ya existía, así que los reportes viejos no se pierden. Lo que sale del catálogo pasa a la lista de "legado": ya no se captura, pero se sigue mostrando.
+3. Volver a construir con `parchar_m5.py` (o el script de la versión nueva) y probar con `prueba_m5.cjs`.
 
 ## 3. Merced 2000 → PostGIS (`merced-2000-postgis/`)
 
@@ -63,6 +72,12 @@ original/  →  m1  →  m2  →  m3  →  m4 (= build/)
   - genera `merced_2000_postgis.sql`.
 - La ruta del visor está fija en el script (`~/Desktop/incidencias-v2`). Si el repositorio está en otro lugar, hay que ajustarla.
 - La tabla ya está cargada en `sig_sobse` › `DIAGNOSTICOS-INCIDENCIAS` › `INCIDENCIAS_merced_2000`. El SQL se puede volver a cargar sin perder lo marcado como `CORREGIDO` ni las `observaciones`.
+
+## Cómo trabajamos con ramas
+
+- `main` = lo que está aprobado. No se trabaja directo en `main`.
+- Cada cambio va en su rama: `git switch -c nombre-del-cambio`, luego `git push -u origin nombre-del-cambio`, y se abre un *Pull Request* en GitHub para que la otra persona lo revise antes de unirlo a `main`.
+- Antes de empezar algo nuevo: `git switch main && git pull`.
 
 ## Lo que **no** debe subirse
 
