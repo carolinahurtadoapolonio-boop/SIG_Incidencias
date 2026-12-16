@@ -29,7 +29,7 @@ Es un sitio estático: `index.html`, `app.js`, `style.css` y `data/`.
 La app viene **compilada**: no tenemos su código fuente. Las mejoras se aplican con scripts que reemplazan textos exactos dentro del archivo compilado. Si un reemplazo no se encuentra exactamente una vez, el script se detiene y no escribe nada.
 
 ```
-original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m8  →  m9  →  m10  →  m11  →  m12  →  m13  →  m14 (= build/)
+original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m8  →  m9  →  m10  →  m11  →  m12  →  m13  →  m14  →  m15 (= build/)
 ```
 
 | Versión | Script | Qué agrega |
@@ -48,8 +48,9 @@ original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m
 | m12 | `parches/parchar_m12.py` + `parches/iu_m12_import.js` | Área de control: **Importar** incidencias desde Excel (.xlsx) o CSV con plantilla y catálogo descargables, revisión fila por fila y alta como `SOBSE-IMPORTACION`; filtro **Datos** = Sin foto · Sin información (falta elemento, diagnóstico o vialidad) · Sin foto ni información; **Origen** = App de campo · Importadas · Merced 2000 (A, B y C) · Merced 2000 A/B/C. Prueba: `prueba_m12.cjs` con `parches/datos_prueba/` |
 | m13 | `parches/parchar_m13.py` + `parches/iu_m13_actualizar.js` | Actualizar sin reinstalar: aviso «Hay una versión nueva · Actualizar» (compara `iu-version` al abrir, al volver y cada 10 min; borra caché y service worker y recarga, sin tocar reportes guardados; no hace nada sin señal); link `#/actualizar`; `sw.js` revalida `index.html`; `.htaccess` con `Cache-Control: no-cache` para `index.html`, `sw.js` y el manifiesto (antes 7 días). Al publicar hay que subir también el `.htaccess` (archivo oculto) |
 | m14 | `parches/parchar_m14.py` | En escritorio la app abre directo el **Área de control** (en celular sigue abriendo campo); la portada de elegir rol queda en `#/inicio`. Nota: la CDN de Hostinger ignora el `.htaccess` para `sw.js` (le deja `max-age` de 7 días); el aviso Actualizar no depende de ese archivo |
+| m15 | `parches/parchar_m15.py` | Área de control: al elegir un punto o fila, el mapa hace zoom 17 y deja el punto al centro de la parte visible junto al panel (antes quedaba detrás del panel, sin zoom). El mapa de campo no cambia |
 
-- **`build/`** es la versión m14 lista para publicar (la publicada en Hostinger al 16/12/2026 es la m13).
+- **`build/`** es la versión m15 lista para publicar (la publicada en Hostinger al 16/12/2026 es la m13).
 - **Para crear una versión nueva:** copiar el script de la última versión, aplicarlo sobre la carpeta de esa versión, por ejemplo `python3 -I parches/parchar_m4.py <carpeta_m3> <carpeta_salida>`, y renombrar los archivos con el sufijo nuevo (`-m6`). Esto último evita que los teléfonos mezclen archivos viejos del caché.
 - **Pruebas** (Node + `npm install playwright-core`, con Chrome instalado): `prueba_offline.cjs`, `prueba_m2.cjs`, `prueba_m4.cjs`, `prueba_m5.cjs`, `prueba_m9.cjs` (Área de control m6–m9), `prueba_m10.cjs` (editar, fotos, eliminar) y `prueba_m8.cjs` (ubicación en campo). Usan un servidor simulado (`mock_api.cjs`) y nunca escriben en producción. `prueba_m4.cjs` y `prueba_m5.cjs` necesitan un `lista.json`, que es la respuesta de `GET /reportes`, en la misma carpeta.
 
@@ -58,7 +59,7 @@ original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m
 1. Respaldar la carpeta `INCIDENCIAS_URB`.
 2. Subir el contenido de `build/` dentro de esa carpeta. **No borrar** los archivos de la versión anterior (`-m3`, `-m4`): los teléfonos que todavía tengan la app abierta los siguen usando.
 3. hPanel → CDN → **Purgar caché**.
-4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m14` en `<meta name="iu-version">`.
+4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m15` en `<meta name="iu-version">`.
 
 ### Pendientes del lado del servidor
 

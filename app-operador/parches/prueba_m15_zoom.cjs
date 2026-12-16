@@ -1,0 +1,9 @@
+const { chromium } = require('playwright-core'); const fs = require('fs'); const { crearMock } = require('./mock_api.cjs'); const z = ms => new Promise(r => setTimeout(r, ms));
+(async () => { const U = process.argv[2], tag = process.argv[3]; const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' }); const m = crearMock(JSON.parse(fs.readFileSync(__dirname + '/lista.json')).reportes); await ctx.route(/srv1574556/, m.manejar);
+  const pg = await ctx.newPage(); await pg.goto(U + '#/despacho'); await z(6000);
+  const medir = async () => pg.evaluate(() => { const sel = [...document.querySelectorAll('.leaflet-marker-icon')].sort((a, b) => b.offsetWidth - a.offsetWidth)[0]; const p = document.querySelector('[role=dialog]')?.getBoundingClientRect(); const mapa = document.querySelector('section[aria-label="Mapa de reportes"]').getBoundingClientRect(); const r = sel?.getBoundingClientRect();
+    return { punto: r && [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)], panelIzq: p && Math.round(p.x), mapa: [Math.round(mapa.x), Math.round(mapa.right)], visible: r && p ? (r.x + r.width / 2 > mapa.x && r.x + r.width / 2 < p.x) : null }; });
+  for (const i of [3, 40]) { await pg.locator('aside[aria-label="Lista de reportes"] button[type=button]').nth(i).click(); await z(1500); console.log(tag, 'fila', i, JSON.stringify(await medir())); await pg.screenshot({ path: `${__dirname}/zoom_${tag}_${i}.png` }); }
+  const zm = await pg.evaluate(() => document.querySelector('.leaflet-container')?.querySelector('.leaflet-tile')?.src.match(/\/(\d+)\/\d+\/\d+\.png/)?.[1]); console.log(tag, 'zoom de cuadros', zm);
+  await b.close(); })();
