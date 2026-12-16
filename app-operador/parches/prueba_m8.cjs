@@ -13,6 +13,8 @@ let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.l
   const body = () => pg.textContent('body'); const tab = n => pg.getByRole('tab', { name: n });
   const nuevo = async () => { await pg.goto('about:blank'); await pg.goto(U + '#/campo'); await z(5000); await pg.getByText('Levantar incidencia').first().click(); await z(1500); };
   const centro = async () => { const m = (await body()).match(/Mueva el mapa hasta dejar el pin sobre el lugar\.(\d+\.\d+), (-\d+\.\d+)/); return m && [+m[1], +m[2]]; };
+  const leerRastro = () => pg.evaluate(() => { const el = [...document.querySelectorAll('p')].find(p => p.textContent.startsWith('Ubicación fijada')); let f = el && el[Object.keys(el).find(k => k.startsWith('__reactFiber'))];
+    while (f && !f.memoizedProps?.formData) f = f.return; return f?.memoizedProps.formData.ubicacion.rastro; });
   await nuevo();
   ver('Primer reporte abre en "Mi ubicación"', await tab('Mi ubicación').getAttribute('aria-selected') === 'true');
   await pg.evaluate(() => { window.__acc = 25; }); await pg.getByText('Usar la ubicación de este celular').click(); await z(1200);
@@ -27,6 +29,7 @@ let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.l
   await pg.getByRole('button', { name: 'Ajustar en el mapa' }).click(); await z(800);
   await pg.getByRole('button', { name: 'Fijar aquí' }).click(); await z(800); t = await body();
   ver('Fijar en el mapa: "Ubicación fijada · Marcada en el mapa"', t.includes('Ubicación fijada') && t.includes('Marcada en el mapa') && !t.includes('poca precisión'));
+  const r1 = await leerRastro(); ver('Rastro: GPS ±25 y luego mapa', JSON.stringify(r1?.map(r => r.m + ' ±' + r.p)) === '["gps ±25","mapa ±0"]' && r1.every(r => r.t && r.lat && r.v === 'm8'), JSON.stringify(r1?.map(r => r.m + ' ±' + r.p)));
   ver('Guarda el modo "mapa"', await pg.evaluate(() => localStorage.getItem('iu_ult_metodo')) === 'mapa');
   // siguiente reporte
   await pg.evaluate(() => { window.__lat = 19.4005; window.__acc = 18; window.__delay = 1500; });

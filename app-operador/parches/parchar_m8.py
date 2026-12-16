@@ -3,6 +3,7 @@
 - El selector "En el mapa" abre en el último punto fijado (si es de las últimas 3 h) a zoom 18 y se centra solo
   en la persona con el GPS mientras no haya tocado el mapa; botón para centrarse otra vez.
 - GPS con precisión peor que ±15 m: no se acepta en silencio; abre el mapa en ese punto con un aviso para ajustarlo.
+- Cada reporte guarda ubicacion.rastro: los últimos 6 movimientos del punto (modo, coordenadas, precisión, hora) para revisar casos.
 - La tarjeta dice "Ubicación aproximada" y ofrece "Ajustar en el mapa" cuando el GPS es impreciso.
 Uso: python3 -I parchar_m8.py <carpeta_m7> <carpeta_salida>"""
 import os, shutil, sys
@@ -49,6 +50,9 @@ T[M] = aplicar(T[M], [
   '[g,_]=(0,v.useState)(e.ubicacion.metodo||iuUlt.metodo()||`gps`),[iuAv,iuSAv]=(0,v.useState)(null)'),
  ('Ubicación: guardar modo y punto al fijar', 'let w=(n,r,i,o=`gps`)=>{globalThis.__iu.nuevoTurno(),t({ubicacion:',
   'let w=(n,r,i,o=`gps`)=>{globalThis.__iu.nuevoTurno(),iuUlt.guardar(o,n,r,i),o!==`gps`&&iuSAv(null),t({ubicacion:'),
+ ('Rastro de ubicación en el reporte (últimos 6 movimientos del punto)',
+  'liga_maps:`https://www.google.com/maps?q=${n},${r}`,metodo:o}}),',
+  'liga_maps:`https://www.google.com/maps?q=${n},${r}`,metodo:o,rastro:[...(e.ubicacion.rastro||[]).slice(-5),{m:o,lat:+n.toFixed(6),lng:+r.toFixed(6),p:+i.toFixed(1),t:new Date().toISOString(),v:`m8`}]}}),'),
  ('GPS impreciso: abrir el mapa para ajustar',
   'k===globalThis.__iu.turnoUbic&&w(e.coords.latitude,e.coords.longitude,e.coords.accuracy)',
   'k===globalThis.__iu.turnoUbic&&(w(e.coords.latitude,e.coords.longitude,e.coords.accuracy),e.coords.accuracy>iuPrec&&(iuSAv(Math.round(e.coords.accuracy)),_(`mapa`),b(!0)))'),
