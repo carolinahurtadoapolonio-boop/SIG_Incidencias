@@ -5,7 +5,7 @@ Este repositorio reúne los tres componentes del sistema de diagnóstico urbano:
 | Carpeta | Qué es | Dónde se publica |
 |---|---|---|
 | `visor/` | Visor web SIG-Diagnósticos (Leaflet): incidencias, bacheo y el levantamiento Merced 2000 | Hosting del visor (sitio estático) |
-| `app-operador/` | App "Incidencias Urbanas" para cuadrillas, Área de control y Centro de mando | `plataformasobse.info/INCIDENCIAS_URB/` |
+| `app-operador/` | App "Incidencias Urbanas" para cuadrillas y Área de control | `plataformasobse.info/INCIDENCIAS_URB/` |
 | `merced-2000-postgis/` | Script que marca los registros por revisar y genera el SQL para PostGIS | Base `sig_sobse`, esquema `DIAGNOSTICOS-INCIDENCIAS` |
 
 > **El repositorio debe ser privado.** El código de la app incluye la dirección de su API, y esa API todavía no pide contraseña.
@@ -29,7 +29,7 @@ Es un sitio estático: `index.html`, `app.js`, `style.css` y `data/`.
 La app viene **compilada**: no tenemos su código fuente. Las mejoras se aplican con scripts que reemplazan textos exactos dentro del archivo compilado. Si un reemplazo no se encuentra exactamente una vez, el script se detiene y no escribe nada.
 
 ```
-original/  →  m1  →  m2  →  m3  →  m4  →  m5 (= build/)
+original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7 (= build/)
 ```
 
 | Versión | Script | Qué agrega |
@@ -39,17 +39,19 @@ original/  →  m1  →  m2  →  m3  →  m4  →  m5 (= build/)
 | m3 | `parches/parchar_m3.py` | Herramienta de dibujo y medición (punto, línea, polígono, GeoJSON) |
 | m4 | `parches/parchar_m4.py` | Punto de ubicación que no se mueve, lista guardada en el teléfono (cada 60 min), fotos 1280 px, mapa más ligero |
 | m5 | `parches/parchar_m5.py` | Catálogo nuevo del Excel (`catalogo/`) y campo **Estructura**; los diagnósticos que salen del catálogo se siguen mostrando en los reportes viejos |
+| m6 | `parches/parchar_m6.py` + `parches/iu_m6_control.js` | Nueva **Área de control**: filtros arriba (estado, fecha, prioridad, grupo, alcaldía, origen App/Histórico GAEL, buscador), lista + mapa grande y el reporte en un panel. Solo **Marcar como atendida** y **Canalizar a un área**. Se quita el Centro de mando (`#/mando` abre el Área de control) |
+| m7 | `parches/parchar_m7.py` | Filtro **Personal** (quién reportó) en lugar de Mesa; P1/P2/P3 solo con prioridad real y opción *Sin prioridad* (histórico e inventario) |
 
-- **`build/`** es la versión m5 lista para publicar (la publicada en Hostinger al 16/12/2026 es la m3).
+- **`build/`** es la versión m7 lista para publicar (la publicada en Hostinger al 16/12/2026 es la m6).
 - **Para crear una versión nueva:** copiar el script de la última versión, aplicarlo sobre la carpeta de esa versión, por ejemplo `python3 -I parches/parchar_m4.py <carpeta_m3> <carpeta_salida>`, y renombrar los archivos con el sufijo nuevo (`-m6`). Esto último evita que los teléfonos mezclen archivos viejos del caché.
-- **Pruebas** (Node + `npm install playwright-core`, con Chrome instalado): `prueba_offline.cjs`, `prueba_m2.cjs`, `prueba_m4.cjs` y `prueba_m5.cjs`. Usan un servidor simulado (`mock_api.cjs`) y nunca escriben en producción. `prueba_m4.cjs` y `prueba_m5.cjs` necesitan un `lista.json`, que es la respuesta de `GET /reportes`, en la misma carpeta.
+- **Pruebas** (Node + `npm install playwright-core`, con Chrome instalado): `prueba_offline.cjs`, `prueba_m2.cjs`, `prueba_m4.cjs`, `prueba_m5.cjs` y `prueba_m7.cjs` (Área de control m6/m7). Usan un servidor simulado (`mock_api.cjs`) y nunca escriben en producción. `prueba_m4.cjs` y `prueba_m5.cjs` necesitan un `lista.json`, que es la respuesta de `GET /reportes`, en la misma carpeta.
 
 ### Cómo publicar en Hostinger
 
 1. Respaldar la carpeta `INCIDENCIAS_URB`.
 2. Subir el contenido de `build/` dentro de esa carpeta. **No borrar** los archivos de la versión anterior (`-m3`, `-m4`): los teléfonos que todavía tengan la app abierta los siguen usando.
 3. hPanel → CDN → **Purgar caché**.
-4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m5` en `<meta name="iu-version">`.
+4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m7` en `<meta name="iu-version">`.
 
 ### Pendientes del lado del servidor
 
