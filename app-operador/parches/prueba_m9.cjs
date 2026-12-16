@@ -1,7 +1,7 @@
 const { chromium } = require('playwright-core'); const fs = require('fs'); const { crearMock } = require('./mock_api.cjs');
 const TODO = JSON.parse(fs.readFileSync(__dirname + '/lista.json')).reportes; const LISTA = TODO.filter(r => r.dispositivo !== 'DEMO');
 const GAEL = JSON.parse(fs.readFileSync(process.env.HOME + '/Desktop/SIG_Incidencias/historico-gael/gael_historico.json')).map(({ _foto_local, ...r }) => ({ ...r, foto_panoramica: 'api/evidencias/x.jpg' }));
-const U = 'http://127.0.0.1:8009/', S = __dirname + '/cap6_';
+const U = process.argv[2] || 'http://127.0.0.1:8009/', S = __dirname + '/cap6_';
 const z = ms => new Promise(r => setTimeout(r, ms));
 let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.log(c ? '✓' : '✗', n, d); };
 const cuenta = async (pg, et) => Number((await pg.getByRole('tab', { name: new RegExp('^' + et) }).innerText()).replace(/\D/g, ''));
@@ -93,7 +93,7 @@ const cuenta = async (pg, et) => Number((await pg.getByRole('tab', { name: new R
   ver('Celular: reporte a pantalla completa', await pc.locator('[role=dialog]').isVisible());
   await pc.screenshot({ path: S + '9_cel_reporte.png' });
   await pg.goto(U + '#/despacho'); await z(5000);
-  const gael = (await pg.getByLabel('Personal').locator('option').allInnerTexts()).find(o => o.startsWith('Brigada A'));
+  const gael = (await pg.getByLabel('Personal').locator('option').allInnerTexts()).find(o => o.startsWith('Merced 2000 A'));
   await pg.getByRole('tab', { name: /^Sin atender/ }).click(); await pg.getByLabel('Personal').selectOption({ label: gael }); await z(1200);
   ver('Brigada GAEL: pasa sola a Todas y pinta el mapa', await pg.getByRole('tab', { name: /^Todas/ }).getAttribute('aria-selected') === 'true' && (await pg.locator('body').innerText()).includes('se muestran Todas'), gael);
   await pg.getByRole('tab', { name: /^Sin atender/ }).click(); await z(600);
