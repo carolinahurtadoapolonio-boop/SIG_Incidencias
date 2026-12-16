@@ -43,6 +43,7 @@ i, j = arreglo(s, ',ee=[{name:`grupo_c__mobiliario_urbano__inoperante`'); viejo 
 s = s[:i] + '[' + viejo + ',' + js(CAT['legado'])[1:] + s[j:]; print('✓ Legado:', len(CAT['legado']), 'diagnósticos que solo se muestran')
 s = aplicar(s, [
  ('Versión de catálogo', "b=`dx-61aae6bf`,x=[", "b=`dx-2026-12-15`,x=["),
+ ('Motivo de cierre: registro histórico', "{name:`improcedente`,label:`No corresponde a SOBSE`}],He=`inventario`", "{name:`improcedente`,label:`No corresponde a SOBSE`},{name:`historico`,label:`Registro histórico (levantamiento previo)`}],He=`inventario`"),
  ('Formulario: campo Estructura', "valor:e.forma,onCambio:e=>t({forma:e})}),",
   "valor:e.forma,onCambio:e=>t({forma:e})}),(0,H.jsx)(mi,{nombre:`Estructura`,opciones:o.estructuras||[],valor:e.estructura,onCambio:e=>t({estructura:e})}),"),
  ('Formulario: limpiar Estructura al cambiar de elemento', "forma:void 0,funcion:void 0,atiende:void 0,largo_m", "forma:void 0,estructura:void 0,funcion:void 0,atiende:void 0,largo_m"),
