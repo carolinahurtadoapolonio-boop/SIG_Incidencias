@@ -224,7 +224,7 @@
     },
 
     // ── m2 · Sincronización y diagnóstico de conexión ──────────────────────
-    version: 'm8',
+    version: 'm9',
 
     // En la app de campo la lista completa (≈1.4 MB) se descarga como máximo
     // una vez cada 60 minutos; antes se bajaba cada vez que alguien guardaba.
@@ -297,7 +297,7 @@
       var l = leerDiag();
       if (!l.length && !pend) return;
       var lineas = [
-        'Incidencias Urbanas · versión m8',
+        'Incidencias Urbanas · versión m9',
         'Estado: ' + texto,
         'Por enviar: ' + (pend || 0),
         'Red del teléfono: ' + (navigator.onLine === false ? 'sin red' : 'con red'),

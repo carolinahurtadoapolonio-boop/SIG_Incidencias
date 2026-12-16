@@ -29,7 +29,7 @@ Es un sitio estático: `index.html`, `app.js`, `style.css` y `data/`.
 La app viene **compilada**: no tenemos su código fuente. Las mejoras se aplican con scripts que reemplazan textos exactos dentro del archivo compilado. Si un reemplazo no se encuentra exactamente una vez, el script se detiene y no escribe nada.
 
 ```
-original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m8 (= build/)
+original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m8  →  m9 (= build/)
 ```
 
 | Versión | Script | Qué agrega |
@@ -42,17 +42,18 @@ original/  →  m1  →  m2  →  m3  →  m4  →  m5  →  m6  →  m7  →  m
 | m6 | `parches/parchar_m6.py` + `parches/iu_m6_control.js` | Nueva **Área de control**: filtros arriba (estado, fecha, prioridad, grupo, alcaldía, origen App/Histórico GAEL, buscador), lista + mapa grande y el reporte en un panel. Solo **Marcar como atendida** y **Canalizar a un área**. Se quita el Centro de mando (`#/mando` abre el Área de control) |
 | m7 | `parches/parchar_m7.py` | Filtro **Personal** (quién reportó) en lugar de Mesa; P1/P2/P3 solo con prioridad real y opción *Sin prioridad* (histórico e inventario) |
 | m8 | `parches/parchar_m8.py` | Ubicación precisa en campo: recuerda el último modo (*En el mapa*), el mapa abre en el último punto y se centra en la persona, botón para centrarse; un GPS peor que ±15 m no se acepta en silencio: abre el mapa con aviso para ajustar el punto. Cada reporte guarda `ubicacion.rastro` (últimos 6 movimientos del punto) para revisar casos |
+| m9 | `parches/parchar_m9.py` | Área de control: si al filtrar la pestaña de estado queda en 0 pero hay resultados en otras, pasa sola a *Todas* y lo avisa (p. ej. brigadas GAEL, todas cerradas) |
 
-- **`build/`** es la versión m8 lista para publicar (la publicada en Hostinger al 16/12/2026 es la m6).
+- **`build/`** es la versión m9 lista para publicar (la publicada en Hostinger al 16/12/2026 es la m8).
 - **Para crear una versión nueva:** copiar el script de la última versión, aplicarlo sobre la carpeta de esa versión, por ejemplo `python3 -I parches/parchar_m4.py <carpeta_m3> <carpeta_salida>`, y renombrar los archivos con el sufijo nuevo (`-m6`). Esto último evita que los teléfonos mezclen archivos viejos del caché.
-- **Pruebas** (Node + `npm install playwright-core`, con Chrome instalado): `prueba_offline.cjs`, `prueba_m2.cjs`, `prueba_m4.cjs`, `prueba_m5.cjs`, `prueba_m7.cjs` (Área de control m6/m7) y `prueba_m8.cjs` (ubicación en campo). Usan un servidor simulado (`mock_api.cjs`) y nunca escriben en producción. `prueba_m4.cjs` y `prueba_m5.cjs` necesitan un `lista.json`, que es la respuesta de `GET /reportes`, en la misma carpeta.
+- **Pruebas** (Node + `npm install playwright-core`, con Chrome instalado): `prueba_offline.cjs`, `prueba_m2.cjs`, `prueba_m4.cjs`, `prueba_m5.cjs`, `prueba_m9.cjs` (Área de control m6–m9) y `prueba_m8.cjs` (ubicación en campo). Usan un servidor simulado (`mock_api.cjs`) y nunca escriben en producción. `prueba_m4.cjs` y `prueba_m5.cjs` necesitan un `lista.json`, que es la respuesta de `GET /reportes`, en la misma carpeta.
 
 ### Cómo publicar en Hostinger
 
 1. Respaldar la carpeta `INCIDENCIAS_URB`.
 2. Subir el contenido de `build/` dentro de esa carpeta. **No borrar** los archivos de la versión anterior (`-m3`, `-m4`): los teléfonos que todavía tengan la app abierta los siguen usando.
 3. hPanel → CDN → **Purgar caché**.
-4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m8` en `<meta name="iu-version">`.
+4. Comprobar la versión servida: el `index.html` publicado debe decir `mejoras-m9` en `<meta name="iu-version">`.
 
 ### Pendientes del lado del servidor
 
