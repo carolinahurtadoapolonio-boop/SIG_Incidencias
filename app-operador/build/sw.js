@@ -1,7 +1,7 @@
 // Service worker del Sistema de Incidencias · SOBSE · Incidencias Urbanas.
 // Habilita la instalación como app (Android/iOS) y deja el cascarón disponible sin red.
 // Sube este número cuando cambies la estrategia de cacheo para forzar la limpieza de versiones viejas.
-const CACHE_VERSION = 'sobse-incidencias-v14-m13';
+const CACHE_VERSION = 'sobse-incidencias-v15-m14';
 // Carpeta donde está publicada la app ("/" en local, "/incidencias-acapulco/" en el servidor):
 // todas las rutas se resuelven contra ella para no tocar otros sistemas del mismo dominio.
 const BASE = new URL('./', self.location).pathname;

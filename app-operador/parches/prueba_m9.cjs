@@ -92,7 +92,7 @@ const cuenta = async (pg, et) => Number((await pg.getByRole('tab', { name: new R
   await pc.locator('aside[aria-label="Lista de reportes"] button[type=button]').first().click(); await z(1500);
   ver('Celular: reporte a pantalla completa', await pc.locator('[role=dialog]').isVisible());
   await pc.screenshot({ path: S + '9_cel_reporte.png' });
-  await pg.goto(U + '#/despacho'); await z(5000);
+  await pg.goto('about:blank'); await pg.goto(U + '#/despacho'); await z(5000);
   const gael = (await pg.getByLabel('Personal').locator('option').allInnerTexts()).find(o => o.startsWith('Merced 2000 A'));
   await pg.getByRole('tab', { name: /^Sin atender/ }).click(); await pg.getByLabel('Personal').selectOption({ label: gael }); await z(1200);
   ver('Brigada GAEL: pasa sola a Todas y pinta el mapa', await pg.getByRole('tab', { name: /^Todas/ }).getAttribute('aria-selected') === 'true' && (await pg.locator('body').innerText()).includes('se muestran Todas'), gael);
