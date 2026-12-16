@@ -1,0 +1,2477 @@
+{
+ "S": [
+  {
+   "name": "grupo_a__carpeta_asfaltica",
+   "label": "Superficie de rodadura",
+   "grupo": "grupo_a",
+   "textoLibre": false,
+   "original": "SUPERFICIE DE RODADURA",
+   "estados": [],
+   "clasificaciones": [],
+   "subclasificaciones": [],
+   "materiales": [
+    "Mezcla asfáltica",
+    "Concreto hidráulico"
+   ],
+   "formas": [],
+   "estructuras": [],
+   "funciones": [
+    "Rodadura vehicular",
+    "Rodadura ciclista"
+   ],
+   "atiende": [
+    "DGOIV"
+   ],
+   "unidades": [
+    "m²",
+    "m³"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "ancho_m",
+     "label": "Ancho (m)"
+    },
+    {
+     "campo": "profundidad_m",
+     "label": "Profundidad (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_a__senalizacion_horizontal",
+   "label": "Señalización horizontal",
+   "grupo": "grupo_a",
+   "textoLibre": false,
+   "original": "SEÑALIZACIÓN HORIZONTAL",
+   "estados": [],
+   "clasificaciones": [
+    "Vialeta",
+    "Línea de canalización",
+    "Línea de alto",
+    "Cruce peatonal",
+    "Pictograma (autobús)",
+    "Pictograma (bicicleta)",
+    "Flecha de sentido",
+    "Caja para moto",
+    "Marca de velocidad",
+    "Línea de carril",
+    "Rampa de acceso"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Pintura vial",
+    "Plástico reflejante"
+   ],
+   "formas": [],
+   "estructuras": [],
+   "funciones": [
+    "Delimitación de carriles",
+    "Orientación vial",
+    "Seguridad peatonal",
+    "Delimitación de áreas"
+   ],
+   "atiende": [
+    "DGOIV"
+   ],
+   "unidades": [
+    "ml",
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_a__senalizacion_vertical",
+   "label": "Señalización vertical",
+   "grupo": "grupo_a",
+   "textoLibre": false,
+   "original": "SEÑALIZACION VERTICAL",
+   "estados": [],
+   "clasificaciones": [
+    "Restrictiva",
+    "Preventiva",
+    "Turística y de servicio",
+    "De identificación",
+    "De destino",
+    "De información",
+    "Múltiple",
+    "De desvío"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Lámina galvanizada",
+    "Aluminio",
+    "Acero galvanizado",
+    "Película reflejante"
+   ],
+   "formas": [
+    "Circular",
+    "Cuadrado",
+    "Rectangular",
+    "Romboidal",
+    "Octagonal",
+    "Triangular",
+    "Pentagonal"
+   ],
+   "estructuras": [
+    "En un poste",
+    "En dos postes",
+    "Adosada",
+    "Bandera",
+    "Bandera doble",
+    "Estructura tipo puente",
+    "U.S.M"
+   ],
+   "funciones": [
+    "Prevención de riesgos",
+    "Regulación del tránsito",
+    "Orientación vial",
+    "Información de destinos",
+    "Información turística y de servicios",
+    "Advertencia de obstáculos"
+   ],
+   "atiende": [
+    "DGOIV"
+   ],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_a__brocal_o_registro",
+   "label": "Servicios subterráneos",
+   "grupo": "grupo_a",
+   "textoLibre": false,
+   "original": "SERVICIOS SUBTERRÁNEOS",
+   "estados": [],
+   "clasificaciones": [
+    "Brocal",
+    "Registro",
+    "Rejilla",
+    "Coladera de banqueta",
+    "Boca de tormenta",
+    "Pozo de luz",
+    "Pozo de fibra óptica",
+    "Gabinete de telecomunicaciones"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Acero",
+    "Hierro fundido",
+    "Concreto armado",
+    "Polietileno"
+   ],
+   "formas": [
+    "Circular",
+    "Cuadrado",
+    "Rectangular"
+   ],
+   "estructuras": [],
+   "funciones": [
+    "Agua potable",
+    "Drenaje sanitario",
+    "Drenaje pluvial",
+    "Energía eléctrica",
+    "Telecomunicaciones",
+    "Gas",
+    "Alumbrado público",
+    "Sin identificar"
+   ],
+   "atiende": [
+    "SEGIAGUA",
+    "CFE",
+    "TELMEX",
+    "Megacable",
+    "Otras telecomunicaciones",
+    "Gobierno CDMX",
+    "Sin identificar"
+   ],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_a__complementos_viales",
+   "label": "Complementos viales",
+   "grupo": "grupo_a",
+   "textoLibre": false,
+   "original": "COMPLEMENTOS VIALES",
+   "estados": [],
+   "clasificaciones": [
+    "Malla flex beam",
+    "Paleta antideslumbrante",
+    "Baliza flexible",
+    "Limitadores de gálibo",
+    "Confibicis",
+    "Burladeros"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Acero",
+    "Acero galvanizado",
+    "Polietileno"
+   ],
+   "formas": [
+    "Rectangular",
+    "Cilíndrica"
+   ],
+   "estructuras": [
+    "Modular",
+    "Posteada",
+    "Adosada",
+    "Anclada"
+   ],
+   "funciones": [
+    "Contención",
+    "Antideslumbramiento",
+    "Delimitación",
+    "Restricción",
+    "Confinamiento",
+    "Protección"
+   ],
+   "atiende": [
+    "DGOIV"
+   ],
+   "unidades": [
+    "ml",
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_c__banqueta",
+   "label": "Banqueta",
+   "grupo": "grupo_c",
+   "textoLibre": false,
+   "original": "BANQUETA",
+   "estados": [],
+   "clasificaciones": [],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto",
+    "Adoquín"
+   ],
+   "formas": [],
+   "estructuras": [],
+   "funciones": [],
+   "atiende": [
+    "DGOIV"
+   ],
+   "unidades": [
+    "m²"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "ancho_m",
+     "label": "Ancho (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_c__guarnicion",
+   "label": "Guarnición",
+   "grupo": "grupo_c",
+   "textoLibre": false,
+   "original": "GUARNICIÓN",
+   "estados": [],
+   "clasificaciones": [],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto"
+   ],
+   "formas": [],
+   "estructuras": [],
+   "funciones": [],
+   "atiende": [
+    "DGOIV"
+   ],
+   "unidades": [
+    "ml"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_c__luminaria",
+   "label": "Luminaria",
+   "grupo": "grupo_c",
+   "textoLibre": false,
+   "original": "LUMINARIA",
+   "estados": [],
+   "clasificaciones": [
+    "LED",
+    "Vela",
+    "Colonial",
+    "Reflector"
+   ],
+   "subclasificaciones": [],
+   "materiales": [],
+   "formas": [],
+   "estructuras": [
+    "Una ménsula",
+    "Dos ménsulas",
+    "Tres ménsulas",
+    "Sin ménsula"
+   ],
+   "funciones": [
+    "Alumbrado público"
+   ],
+   "atiende": [
+    "DGSUS"
+   ],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_c__poste",
+   "label": "Poste",
+   "grupo": "grupo_c",
+   "textoLibre": false,
+   "original": "POSTE",
+   "estados": [],
+   "clasificaciones": [
+    "Luminaria",
+    "Semáforo",
+    "C5",
+    "Telefonía",
+    "Energía eléctrica",
+    "Alta tensión",
+    "Señalización",
+    "Retén",
+    "Multifunción",
+    "Superposte"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto",
+    "Acero",
+    "Madera"
+   ],
+   "formas": [
+    "Circular",
+    "Octagonal",
+    "Rectangular",
+    "Hexagonal"
+   ],
+   "estructuras": [
+    "Alineación recta",
+    "Con anclaje"
+   ],
+   "funciones": [
+    "Alumbrado público",
+    "Energía eléctrica",
+    "Telecomunicación",
+    "Vigilancia",
+    "Control de tránsito"
+   ],
+   "atiende": [
+    "CFE",
+    "DGSUS",
+    "TELMEX",
+    "C5"
+   ],
+   "unidades": [
+    "m",
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "alto_m",
+     "label": "Altura (m)"
+    },
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_c__mobiliario_urbano",
+   "label": "Mobiliario urbano",
+   "grupo": "grupo_c",
+   "textoLibre": false,
+   "original": "MOBILIARIO URBANO",
+   "estados": [],
+   "clasificaciones": [
+    "Biciestacionamiento",
+    "Bebedero",
+    "Parquímetro",
+    "Mesa",
+    "Banca",
+    "Módulo de información",
+    "Fuente",
+    "Parada de autobús",
+    "Bote de basura",
+    "Contenedor de reciclaje",
+    "Bolardo",
+    "Teléfono público",
+    "Buzón de correo"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Acero",
+    "Concreto",
+    "Hierro",
+    "Aluminio",
+    "Plástico",
+    "Madera",
+    "Polietileno"
+   ],
+   "formas": [
+    "Circular",
+    "Cuadrado",
+    "Rectangular",
+    "Cilíndrica"
+   ],
+   "estructuras": [
+    "Fija",
+    "Autoportante",
+    "Modular",
+    "Desmontable",
+    "Colgante"
+   ],
+   "funciones": [
+    "Estacionamiento",
+    "Abastecimiento",
+    "Regulación",
+    "Convivencia",
+    "Descanso",
+    "Información",
+    "Adorno",
+    "Resguardo",
+    "Depósito",
+    "Reciclaje",
+    "Protección",
+    "Comunicación",
+    "Correspondencia"
+   ],
+   "atiende": [
+    "DGSUS",
+    "DGOIV",
+    "TELMEX",
+    "SEPOMEX"
+   ],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_b__arbolado",
+   "label": "Arbolado",
+   "grupo": "grupo_b",
+   "textoLibre": false,
+   "original": "ARBOLADO",
+   "estados": [],
+   "clasificaciones": [],
+   "subclasificaciones": [],
+   "materiales": [],
+   "formas": [],
+   "estructuras": [],
+   "funciones": [],
+   "atiende": [
+    "DGSUS"
+   ],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "alto_m",
+     "label": "Altura (m)"
+    },
+    {
+     "campo": "diametro_m",
+     "label": "Diámetro (m)"
+    },
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_b__area_verde",
+   "label": "Área verde",
+   "grupo": "grupo_b",
+   "textoLibre": false,
+   "original": "ÁREA VERDE",
+   "estados": [],
+   "clasificaciones": [
+    "Parque",
+    "Jardinera",
+    "Camellón"
+   ],
+   "subclasificaciones": [],
+   "materiales": [],
+   "formas": [],
+   "estructuras": [],
+   "funciones": [],
+   "atiende": [
+    "DGSUS"
+   ],
+   "unidades": [
+    "m²"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "ancho_m",
+     "label": "Ancho (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_b__area_potencial",
+   "label": "Área potencial",
+   "grupo": "grupo_b",
+   "textoLibre": false,
+   "original": "AREA POTENCIAL",
+   "estados": [],
+   "clasificaciones": [
+    "Inmueble",
+    "Espacio abierto"
+   ],
+   "subclasificaciones": [],
+   "materiales": [],
+   "formas": [],
+   "estructuras": [],
+   "funciones": [],
+   "atiende": [
+    "DGPEST"
+   ],
+   "unidades": [
+    "m²"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "ancho_m",
+     "label": "Ancho (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_b__muro",
+   "label": "Muro",
+   "grupo": "grupo_b",
+   "textoLibre": false,
+   "original": "MURO",
+   "estados": [],
+   "clasificaciones": [
+    "Contención",
+    "Perimetral",
+    "Vivienda",
+    "Jardinera",
+    "Barrera vial",
+    "Particular",
+    "Gobierno",
+    "Empresa privada",
+    "Escuela",
+    "Comercio"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto",
+    "Block",
+    "Tabique",
+    "Mampostería",
+    "Gavión"
+   ],
+   "formas": [],
+   "estructuras": [],
+   "funciones": [
+    "Contención",
+    "Delimitación",
+    "Protección"
+   ],
+   "atiende": [
+    "DGSUS"
+   ],
+   "unidades": [
+    "m²"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "alto_m",
+     "label": "Alto (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_b__problematica",
+   "label": "Problemática",
+   "grupo": "grupo_b",
+   "textoLibre": false,
+   "original": "PROBLEMATICA",
+   "estados": [],
+   "clasificaciones": [
+    "Vialidad",
+    "Banqueta",
+    "Camellón",
+    "Área verde"
+   ],
+   "subclasificaciones": [],
+   "materiales": [],
+   "formas": [],
+   "estructuras": [],
+   "funciones": [],
+   "atiende": [
+    "DGSUS"
+   ],
+   "unidades": [
+    "m²"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "ancho_m",
+     "label": "Ancho (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__superficie_de_rodadura",
+   "label": "Superficie de rodadura",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "SUPERFICIE DE RODADURA",
+   "estados": [],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto",
+    "Asfalto"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "m²",
+    "m³"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "ancho_m",
+     "label": "Ancho (m)"
+    },
+    {
+     "campo": "profundidad_m",
+     "label": "Profundidad (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__junta_de_expansion",
+   "label": "Junta de expansión",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "JUNTA DE EXPANSION",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Caucho",
+    "Metal",
+    "Teflón"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "m²"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "ancho_m",
+     "label": "Ancho (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__parapeto",
+   "label": "Parapeto",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "PARAPETO",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto",
+    "Metal",
+    "Mixto"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__losa",
+   "label": "Losa",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "LOSA",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "m²"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "ancho_m",
+     "label": "Ancho (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__dado",
+   "label": "Dado",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "DADO",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__columna",
+   "label": "Columna",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "COLUMNA",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__diafragma",
+   "label": "Diafragma",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "DIAFRAGMA",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto",
+    "Acero"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "m²"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "ancho_m",
+     "label": "Ancho (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__senalizacion_horizontal",
+   "label": "Señalización horizontal",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "SEÑALIZACIÓN HORIZONTAL",
+   "estados": [],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [
+    "Línea de canalización",
+    "Flecha de sentido",
+    "Línea de carril"
+   ],
+   "materiales": [],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "ml",
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__senalizacion_vertical",
+   "label": "Señalización vertical",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "SEÑALIZACION VERTICAL",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [
+    "Restrictiva",
+    "Preventiva",
+    "De identificación",
+    "De destino",
+    "De información"
+   ],
+   "materiales": [
+    "Lámina galvanizada"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__luminaria",
+   "label": "Luminaria",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "LUMINARIA",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [
+    "LED",
+    "Reflector"
+   ],
+   "materiales": [],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__poste",
+   "label": "Poste",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "POSTE",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [
+    "Luminaria",
+    "Señalización"
+   ],
+   "materiales": [
+    "Concreto",
+    "Acero"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__brocal_o_registro",
+   "label": "Brocal o registro",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "BROCAL O REGISTRO",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [
+    "Registro",
+    "Rejilla"
+   ],
+   "materiales": [
+    "Hierro fundido",
+    "Concreto reforzado",
+    "Concreto polimérico"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__bajante",
+   "label": "Bajante",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "BAJANTE",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Acero",
+    "PVC"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "pza"
+   ],
+   "medidas": [
+    {
+     "campo": "piezas",
+     "label": "Número de piezas"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__talud",
+   "label": "Talud",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "TALUD",
+   "estados": [
+    "Bueno",
+    "Regular",
+    "Malo"
+   ],
+   "clasificaciones": [
+    "Puente vehicular",
+    "Paso a desnivel vehicular",
+    "Gaza vial"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto",
+    "Gavión",
+    "Mampostería"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "m²"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "alto_m",
+     "label": "Alto (m)"
+    }
+   ],
+   "notas": ""
+  },
+  {
+   "name": "grupo_d__muro",
+   "label": "Muro",
+   "grupo": "grupo_d",
+   "textoLibre": false,
+   "original": "MURO",
+   "estados": [],
+   "clasificaciones": [
+    "Paso a desnivel vehicular"
+   ],
+   "subclasificaciones": [],
+   "materiales": [
+    "Concreto"
+   ],
+   "formas": [],
+   "funciones": [],
+   "atiende": [],
+   "unidades": [
+    "m²"
+   ],
+   "medidas": [
+    {
+     "campo": "largo_m",
+     "label": "Largo (m)"
+    },
+    {
+     "campo": "alto_m",
+     "label": "Alto (m)"
+    }
+   ],
+   "notas": ""
+  }
+ ],
+ "C": [
+  {
+   "name": "grupo_a__carpeta_asfaltica__ahuellamiento",
+   "label": "Rodera",
+   "elemento": "grupo_a__carpeta_asfaltica",
+   "original": "RODERA",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__carpeta_asfaltica__bache",
+   "label": "Bache",
+   "elemento": "grupo_a__carpeta_asfaltica",
+   "original": "BACHE",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__carpeta_asfaltica__perdida_de_material",
+   "label": "Pérdida de material",
+   "elemento": "grupo_a__carpeta_asfaltica",
+   "original": "PERDIDA DE MATERIAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__carpeta_asfaltica__deformacion",
+   "label": "Deformación",
+   "elemento": "grupo_a__carpeta_asfaltica",
+   "original": "DEFORMACIÓN",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__carpeta_asfaltica__acocodrilamiento",
+   "label": "Agrietamiento por fatiga",
+   "elemento": "grupo_a__carpeta_asfaltica",
+   "original": "AGRIETAMIENTO POR FATIGA",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__carpeta_asfaltica__encharcamiento",
+   "label": "Encharcamiento",
+   "elemento": "grupo_a__carpeta_asfaltica",
+   "original": "ENCHARCAMIENTO",
+   "atiende": [
+    "SEGIAGUA"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__carpeta_asfaltica__socavon",
+   "label": "Socavón",
+   "elemento": "grupo_a__carpeta_asfaltica",
+   "original": "SOCAVON",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__senalizacion_horizontal__existente",
+   "label": "Existente",
+   "elemento": "grupo_a__senalizacion_horizontal",
+   "original": "EXISTENTE",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": true
+  },
+  {
+   "name": "grupo_a__senalizacion_horizontal__ausente",
+   "label": "Ausente",
+   "elemento": "grupo_a__senalizacion_horizontal",
+   "original": "AUSENTE",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__senalizacion_horizontal__desgastado",
+   "label": "Desgastado",
+   "elemento": "grupo_a__senalizacion_horizontal",
+   "original": "DESGASTADO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__senalizacion_vertical__existente",
+   "label": "Existente",
+   "elemento": "grupo_a__senalizacion_vertical",
+   "original": "EXISTENTE",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": true
+  },
+  {
+   "name": "grupo_a__senalizacion_vertical__ausente",
+   "label": "Ausente",
+   "elemento": "grupo_a__senalizacion_vertical",
+   "original": "AUSENTE",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__senalizacion_vertical__dano_estructural",
+   "label": "Daño estructural",
+   "elemento": "grupo_a__senalizacion_vertical",
+   "original": "DAÑO ESTRUCTURAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__senalizacion_vertical__dano_funcional",
+   "label": "Daño funcional",
+   "elemento": "grupo_a__senalizacion_vertical",
+   "original": "DAÑO FUNCIONAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__senalizacion_vertical__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_a__senalizacion_vertical",
+   "original": "DAÑO ESTETICO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__senalizacion_vertical__obstruida",
+   "label": "Obstruida",
+   "elemento": "grupo_a__senalizacion_vertical",
+   "original": "OBSTRUIDA",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__brocal_o_registro__existente",
+   "label": "Existente",
+   "elemento": "grupo_a__brocal_o_registro",
+   "original": "EXISTENTE",
+   "atiende": [
+    "SEGIAGUA",
+    "CFE",
+    "TELMEX",
+    "Megacable",
+    "Otras telecomunicaciones",
+    "Gobierno CDMX",
+    "Sin identificar"
+   ],
+   "inventario": true
+  },
+  {
+   "name": "grupo_a__brocal_o_registro__azolvado",
+   "label": "Azolvado",
+   "elemento": "grupo_a__brocal_o_registro",
+   "original": "AZOLVADO",
+   "atiende": [
+    "SEGIAGUA",
+    "CFE",
+    "TELMEX",
+    "Megacable",
+    "Otras telecomunicaciones",
+    "Gobierno CDMX",
+    "Sin identificar"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__brocal_o_registro__desnivelado",
+   "label": "Tapa desnivelada",
+   "elemento": "grupo_a__brocal_o_registro",
+   "original": "TAPA DESNIVELADA",
+   "atiende": [
+    "SEGIAGUA",
+    "CFE",
+    "TELMEX",
+    "Megacable",
+    "Otras telecomunicaciones",
+    "Gobierno CDMX",
+    "Sin identificar"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__brocal_o_registro__tapa_danada",
+   "label": "Tapa dañada",
+   "elemento": "grupo_a__brocal_o_registro",
+   "original": "TAPA DAÑADA",
+   "atiende": [
+    "SEGIAGUA",
+    "CFE",
+    "TELMEX",
+    "Megacable",
+    "Otras telecomunicaciones",
+    "Gobierno CDMX",
+    "Sin identificar"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__brocal_o_registro__tapa_ausente",
+   "label": "Tapa ausente",
+   "elemento": "grupo_a__brocal_o_registro",
+   "original": "TAPA AUSENTE",
+   "atiende": [
+    "SEGIAGUA",
+    "CFE",
+    "TELMEX",
+    "Megacable",
+    "Otras telecomunicaciones",
+    "Gobierno CDMX",
+    "Sin identificar"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__brocal_o_registro__emboquillado_o_marco_danado",
+   "label": "Emboquillado o marco dañado",
+   "elemento": "grupo_a__brocal_o_registro",
+   "original": "EMBOQUILLADO O MARCO DAÑADO",
+   "atiende": [
+    "SEGIAGUA",
+    "CFE",
+    "TELMEX",
+    "Megacable",
+    "Otras telecomunicaciones",
+    "Gobierno CDMX",
+    "Sin identificar"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__complementos_viales__existente",
+   "label": "Existente",
+   "elemento": "grupo_a__complementos_viales",
+   "original": "EXISTENTE",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": true
+  },
+  {
+   "name": "grupo_a__complementos_viales__ausente",
+   "label": "Ausente",
+   "elemento": "grupo_a__complementos_viales",
+   "original": "AUSENTE",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__complementos_viales__dano_estructural",
+   "label": "Daño estructural",
+   "elemento": "grupo_a__complementos_viales",
+   "original": "DAÑO ESTRUCTURAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__complementos_viales__dano_funcional",
+   "label": "Daño funcional",
+   "elemento": "grupo_a__complementos_viales",
+   "original": "DAÑO FUNCIONAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_a__complementos_viales__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_a__complementos_viales",
+   "original": "DAÑO ESTETICO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__banqueta__dano_estructural",
+   "label": "Daño estructural",
+   "elemento": "grupo_c__banqueta",
+   "original": "DAÑO ESTRUCTURAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__banqueta__dano_funcional",
+   "label": "Daño funcional",
+   "elemento": "grupo_c__banqueta",
+   "original": "DAÑO FUNCIONAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__banqueta__encharcamiento",
+   "label": "Encharcamiento",
+   "elemento": "grupo_c__banqueta",
+   "original": "ENCHARCAMIENTO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__guarnicion__ausente",
+   "label": "Ausente",
+   "elemento": "grupo_c__guarnicion",
+   "original": "AUSENTE",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__guarnicion__dano_estructural",
+   "label": "Daño estructural",
+   "elemento": "grupo_c__guarnicion",
+   "original": "DAÑO ESTRUCTURAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__guarnicion__dano_funcional",
+   "label": "Daño funcional",
+   "elemento": "grupo_c__guarnicion",
+   "original": "DAÑO FUNCIONAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__guarnicion__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_c__guarnicion",
+   "original": "DAÑO ESTETICO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__luminaria__existente",
+   "label": "Existente",
+   "elemento": "grupo_c__luminaria",
+   "original": "EXISTENTE",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": true
+  },
+  {
+   "name": "grupo_c__luminaria__ausente",
+   "label": "Ausente",
+   "elemento": "grupo_c__luminaria",
+   "original": "AUSENTE",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__luminaria__dano_estructural",
+   "label": "Daño estructural",
+   "elemento": "grupo_c__luminaria",
+   "original": "DAÑO ESTRUCTURAL",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__luminaria__dano_funcional",
+   "label": "Daño funcional",
+   "elemento": "grupo_c__luminaria",
+   "original": "DAÑO FUNCIONAL",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__poste__existente",
+   "label": "Existente",
+   "elemento": "grupo_c__poste",
+   "original": "EXISTENTE",
+   "atiende": [
+    "CFE",
+    "DGSUS",
+    "TELMEX",
+    "C5"
+   ],
+   "inventario": true
+  },
+  {
+   "name": "grupo_c__poste__dano_estructural",
+   "label": "Daño estructural",
+   "elemento": "grupo_c__poste",
+   "original": "DAÑO ESTRUCTURAL",
+   "atiende": [
+    "CFE",
+    "DGSUS",
+    "TELMEX",
+    "C5"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__poste__dano_funcional",
+   "label": "Daño funcional",
+   "elemento": "grupo_c__poste",
+   "original": "DAÑO FUNCIONAL",
+   "atiende": [
+    "CFE",
+    "DGSUS",
+    "TELMEX",
+    "C5"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__poste__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_c__poste",
+   "original": "DAÑO ESTETICO",
+   "atiende": [
+    "CFE",
+    "DGSUS",
+    "TELMEX",
+    "C5"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__mobiliario_urbano__existente",
+   "label": "Existente",
+   "elemento": "grupo_c__mobiliario_urbano",
+   "original": "EXISTENTE",
+   "atiende": [
+    "DGSUS",
+    "DGOIV",
+    "TELMEX",
+    "SEPOMEX"
+   ],
+   "inventario": true
+  },
+  {
+   "name": "grupo_c__mobiliario_urbano__dano_estructural",
+   "label": "Daño estructural",
+   "elemento": "grupo_c__mobiliario_urbano",
+   "original": "DAÑO ESTRUCTURAL",
+   "atiende": [
+    "DGSUS",
+    "DGOIV",
+    "TELMEX",
+    "SEPOMEX"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__mobiliario_urbano__dano_funcional",
+   "label": "Daño funcional",
+   "elemento": "grupo_c__mobiliario_urbano",
+   "original": "DAÑO FUNCIONAL",
+   "atiende": [
+    "DGSUS",
+    "DGOIV",
+    "TELMEX",
+    "SEPOMEX"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__mobiliario_urbano__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_c__mobiliario_urbano",
+   "original": "DAÑO ESTETICO",
+   "atiende": [
+    "DGSUS",
+    "DGOIV",
+    "TELMEX",
+    "SEPOMEX"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__arbolado__existente",
+   "label": "Existente",
+   "elemento": "grupo_b__arbolado",
+   "original": "EXISTENTE",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": true
+  },
+  {
+   "name": "grupo_b__arbolado__falta_de_mantenimiento",
+   "label": "Falta de mantenimiento",
+   "elemento": "grupo_b__arbolado",
+   "original": "FALTA DE MANTENIMIENTO",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__arbolado__caido_o_inclinado",
+   "label": "Caído o inclinado",
+   "elemento": "grupo_b__arbolado",
+   "original": "CAIDO O INCLINADO",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__arbolado__interferencia_urbana",
+   "label": "Interferencia urbana",
+   "elemento": "grupo_b__arbolado",
+   "original": "INTERFERENCIA URBANA",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__arbolado__seco",
+   "label": "Seco",
+   "elemento": "grupo_b__arbolado",
+   "original": "SECO",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__area_verde__falta_de_mantenimiento",
+   "label": "Falta de mantenimiento",
+   "elemento": "grupo_b__area_verde",
+   "original": "FALTA DE MANTENIMIENTO",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__area_potencial__no_aplica",
+   "label": "No aplica",
+   "elemento": "grupo_b__area_potencial",
+   "original": "NO APLICA",
+   "atiende": [
+    "DGPEST"
+   ],
+   "inventario": true
+  },
+  {
+   "name": "grupo_b__muro__dano_estructural",
+   "label": "Daño estructural",
+   "elemento": "grupo_b__muro",
+   "original": "DAÑO ESTRUCTURAL",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__muro__dano_funcional",
+   "label": "Daño funcional",
+   "elemento": "grupo_b__muro",
+   "original": "DAÑO FUNCIONAL",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__muro__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_b__muro",
+   "original": "DAÑO ESTETICO",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__muro__area_potencial",
+   "label": "Área potencial",
+   "elemento": "grupo_b__muro",
+   "original": "ÁREA POTENCIAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__problematica__contaminacion_fisica",
+   "label": "Contaminación física",
+   "elemento": "grupo_b__problematica",
+   "original": "CONTAMINACIÓN FISICA",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__problematica__invasion",
+   "label": "Invasión",
+   "elemento": "grupo_b__problematica",
+   "original": "INVASIÓN",
+   "atiende": [
+    "SECGOB"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__problematica__conflicto_de_transito_vehicular_o_peatonal",
+   "label": "Conflicto de tránsito vehicular o peatonal",
+   "elemento": "grupo_b__problematica",
+   "original": "CONFLICTO DE TRÁNSITO VEHICULAR O PEATONAL",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__superficie_de_rodadura__bache",
+   "label": "Bache",
+   "elemento": "grupo_d__superficie_de_rodadura",
+   "original": "BACHE",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__superficie_de_rodadura__deformacion",
+   "label": "Deformación",
+   "elemento": "grupo_d__superficie_de_rodadura",
+   "original": "DEFORMACION",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__superficie_de_rodadura__acocodrilamiento",
+   "label": "Acocodrilamiento",
+   "elemento": "grupo_d__superficie_de_rodadura",
+   "original": "ACOCODRILAMIENTO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__superficie_de_rodadura__perdida_de_material",
+   "label": "Pérdida de material",
+   "elemento": "grupo_d__superficie_de_rodadura",
+   "original": "PERDIDA DE MATERIAL",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__junta_de_expansion__desgastado",
+   "label": "Desgastado",
+   "elemento": "grupo_d__junta_de_expansion",
+   "original": "DESGASTADO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__junta_de_expansion__deformacion",
+   "label": "Deformación",
+   "elemento": "grupo_d__junta_de_expansion",
+   "original": "DEFORMACION",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__junta_de_expansion__corrosion",
+   "label": "Corrosión",
+   "elemento": "grupo_d__junta_de_expansion",
+   "original": "CORROSION",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__junta_de_expansion__perdida_de_material",
+   "label": "Pérdida de material",
+   "elemento": "grupo_d__junta_de_expansion",
+   "original": "PERDIDA DE MATERIAL",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__junta_de_expansion__filtracion_de_agua",
+   "label": "Filtración de agua",
+   "elemento": "grupo_d__junta_de_expansion",
+   "original": "FILTRACION DE AGUA",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__parapeto__grieta",
+   "label": "Grieta",
+   "elemento": "grupo_d__parapeto",
+   "original": "GRIETA",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__parapeto__impacto_vehicular",
+   "label": "Impacto vehicular",
+   "elemento": "grupo_d__parapeto",
+   "original": "IMPACTO VEHICULAR",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__parapeto__acero_expuesto",
+   "label": "Acero expuesto",
+   "elemento": "grupo_d__parapeto",
+   "original": "ACERO EXPUESTO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__parapeto__desalineacion",
+   "label": "Desalineación",
+   "elemento": "grupo_d__parapeto",
+   "original": "DESALINEACION",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__parapeto__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_d__parapeto",
+   "original": "DAÑO ESTÉTICO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__losa__grieta",
+   "label": "Grieta",
+   "elemento": "grupo_d__losa",
+   "original": "GRIETA",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__losa__perdida_de_material",
+   "label": "Pérdida de material",
+   "elemento": "grupo_d__losa",
+   "original": "PERDIDA DE MATERIAL",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__losa__filtracion_de_agua",
+   "label": "Filtración de agua",
+   "elemento": "grupo_d__losa",
+   "original": "FILTRACION DE AGUA",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__losa__deformacion",
+   "label": "Deformación",
+   "elemento": "grupo_d__losa",
+   "original": "DEFORMACION",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__dado__perdida_de_material",
+   "label": "Pérdida de material",
+   "elemento": "grupo_d__dado",
+   "original": "PERDIDA DE MATERIAL",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__dado__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_d__dado",
+   "original": "DAÑO ESTÉTICO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__columna__grieta",
+   "label": "Grieta",
+   "elemento": "grupo_d__columna",
+   "original": "GRITA",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__columna__perdida_de_material",
+   "label": "Pérdida de material",
+   "elemento": "grupo_d__columna",
+   "original": "PERDIDA DE MATERIAL",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__columna__perdida_de_verticalidad",
+   "label": "Pérdida de verticalidad",
+   "elemento": "grupo_d__columna",
+   "original": "PERDIDA DE VERTICALIDAD",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__columna__evidencia_de_filtracion",
+   "label": "Evidencia de filtración",
+   "elemento": "grupo_d__columna",
+   "original": "EVIDENCIA DE FILTRACION",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__columna__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_d__columna",
+   "original": "DAÑO ESTÉTICO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__diafragma__grieta",
+   "label": "Grieta",
+   "elemento": "grupo_d__diafragma",
+   "original": "GRIETA",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__diafragma__fisura_en_union",
+   "label": "Fisura en unión",
+   "elemento": "grupo_d__diafragma",
+   "original": "FISURA EN UNIÓN",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__diafragma__perdida_de_material",
+   "label": "Pérdida de material",
+   "elemento": "grupo_d__diafragma",
+   "original": "PERDIDA DE MATERIAL",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__diafragma__evidencia_de_filtracion",
+   "label": "Evidencia de filtración",
+   "elemento": "grupo_d__diafragma",
+   "original": "EVIDENCIA DE FILTRACION",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__senalizacion_horizontal__ausente",
+   "label": "Ausente",
+   "elemento": "grupo_d__senalizacion_horizontal",
+   "original": "AUSENTE",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__senalizacion_horizontal__desgastado",
+   "label": "Desgastado",
+   "elemento": "grupo_d__senalizacion_horizontal",
+   "original": "DESGASTADO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__senalizacion_vertical__existente",
+   "label": "Existente",
+   "elemento": "grupo_d__senalizacion_vertical",
+   "original": "EXISTENTE",
+   "atiende": [],
+   "inventario": true
+  },
+  {
+   "name": "grupo_d__senalizacion_vertical__ausente",
+   "label": "Ausente",
+   "elemento": "grupo_d__senalizacion_vertical",
+   "original": "AUSENTE",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__senalizacion_vertical__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_d__senalizacion_vertical",
+   "original": "DAÑO ESTÉTICO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__senalizacion_vertical__dano_estructural",
+   "label": "Daño estructural",
+   "elemento": "grupo_d__senalizacion_vertical",
+   "original": "DAÑO ESTRUCTURAL",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__luminaria__existente",
+   "label": "Existente",
+   "elemento": "grupo_d__luminaria",
+   "original": "EXISTENTE",
+   "atiende": [],
+   "inventario": true
+  },
+  {
+   "name": "grupo_d__luminaria__ausente",
+   "label": "Ausente",
+   "elemento": "grupo_d__luminaria",
+   "original": "AUSENTE",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__luminaria__inoperante",
+   "label": "Inoperante",
+   "elemento": "grupo_d__luminaria",
+   "original": "INOPERANTE",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__poste__existente",
+   "label": "Existente",
+   "elemento": "grupo_d__poste",
+   "original": "EXISTENTE",
+   "atiende": [],
+   "inventario": true
+  },
+  {
+   "name": "grupo_d__poste__dano_fisico",
+   "label": "Daño físico",
+   "elemento": "grupo_d__poste",
+   "original": "DAÑO FISICO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__poste__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_d__poste",
+   "original": "DAÑO ESTÉTICO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__brocal_o_registro__existente",
+   "label": "Existente",
+   "elemento": "grupo_d__brocal_o_registro",
+   "original": "EXISTENTE",
+   "atiende": [],
+   "inventario": true
+  },
+  {
+   "name": "grupo_d__brocal_o_registro__desnivelado",
+   "label": "Desnivelado",
+   "elemento": "grupo_d__brocal_o_registro",
+   "original": "DESNIVELADO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__brocal_o_registro__azolvado",
+   "label": "Azolvado",
+   "elemento": "grupo_d__brocal_o_registro",
+   "original": "AZOLVADO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__brocal_o_registro__tapa_danada",
+   "label": "Tapa dañada",
+   "elemento": "grupo_d__brocal_o_registro",
+   "original": "TAPA DAÑADA",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__bajante__azolvado",
+   "label": "Azolvado",
+   "elemento": "grupo_d__bajante",
+   "original": "AZOLVADO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__bajante__fuga",
+   "label": "Fuga",
+   "elemento": "grupo_d__bajante",
+   "original": "FUGA",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__talud__grieta",
+   "label": "Grieta",
+   "elemento": "grupo_d__talud",
+   "original": "GRIETA",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__talud__evidencia_de_filtracion",
+   "label": "Evidencia de filtración",
+   "elemento": "grupo_d__talud",
+   "original": "EVIDENCIA DE FILTRACION",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__talud__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_d__talud",
+   "original": "DAÑO ESTÉTICO",
+   "atiende": [],
+   "inventario": false
+  },
+  {
+   "name": "grupo_d__muro__dano_estetico",
+   "label": "Daño estético",
+   "elemento": "grupo_d__muro",
+   "original": "DAÑO ESTÉTICO",
+   "atiende": [],
+   "inventario": false
+  }
+ ],
+ "legado": [
+  {
+   "name": "grupo_a__senalizacion_vertical__dano_fisico",
+   "label": "Daño físico",
+   "elemento": "grupo_a__senalizacion_vertical",
+   "original": "DAÑO FISICO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__banqueta__dano_fisico",
+   "label": "Daño físico",
+   "elemento": "grupo_c__banqueta",
+   "original": "DAÑO FISICO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__banqueta__deformacion",
+   "label": "Deformación",
+   "elemento": "grupo_c__banqueta",
+   "original": "DEFORMACION",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__banqueta__obra_en_proceso",
+   "label": "Obra en proceso",
+   "elemento": "grupo_c__banqueta",
+   "original": "OBRA EN PROCESO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__guarnicion__dano_fisico",
+   "label": "Daño físico",
+   "elemento": "grupo_c__guarnicion",
+   "original": "DAÑO FISICO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__guarnicion__obra_en_proceso",
+   "label": "Obra en proceso",
+   "elemento": "grupo_c__guarnicion",
+   "original": "OBRA EN PROCESO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__luminaria__inoperante",
+   "label": "Inoperante",
+   "elemento": "grupo_c__luminaria",
+   "original": "INOPERANTE",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__poste__dano_fisico",
+   "label": "Daño físico",
+   "elemento": "grupo_c__poste",
+   "original": "DAÑO FISICO",
+   "atiende": [
+    "CFE",
+    "DGSUS",
+    "TELMEX",
+    "C5"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_c__mobiliario_urbano__dano_fisico",
+   "label": "Daño físico",
+   "elemento": "grupo_c__mobiliario_urbano",
+   "original": "DAÑO FISICO",
+   "atiende": [
+    "DGOIV",
+    "TELMEX",
+    "SEPOMEX"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__arbolado__invasion_de_via_publica_area_peatonal_o_cableado",
+   "label": "Invasión de vía pública, área peatonal o cableado",
+   "elemento": "grupo_b__arbolado",
+   "original": "INVASIÓN DE VÍA PÚBLICA, ÁREA PEATONAL O CABLEADO",
+   "atiende": [
+    "DGSUS"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__area_potencial__inmueble",
+   "label": "Inmueble",
+   "elemento": "grupo_b__area_potencial",
+   "original": "INMUEBLE",
+   "atiende": [
+    "DGPEST"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__area_potencial__espacio_abierto",
+   "label": "Espacio abierto",
+   "elemento": "grupo_b__area_potencial",
+   "original": "ESPACIO ABIERTO",
+   "atiende": [
+    "DGPEST"
+   ],
+   "inventario": false
+  },
+  {
+   "name": "grupo_b__muro__dano_fisico",
+   "label": "Daño físico",
+   "elemento": "grupo_b__muro",
+   "original": "DAÑO FISICO",
+   "atiende": [
+    "DGOIV"
+   ],
+   "inventario": false
+  }
+ ]
+}
