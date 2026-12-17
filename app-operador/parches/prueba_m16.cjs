@@ -1,0 +1,50 @@
+// m16: capas CEGREP y 52 vialidades en el Área de control. Servidor simulado; requiere lista.json.
+const { chromium } = require('playwright-core'); const fs = require('fs'); const { crearMock } = require('./mock_api.cjs');
+const U = process.argv[2] || 'http://127.0.0.1:8021/'; const z = ms => new Promise(r => setTimeout(r, ms));
+let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.log(c ? '✓' : '✗', n, d); };
+(async () => {
+  const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block', acceptDownloads: true });
+  const m = crearMock(JSON.parse(fs.readFileSync(__dirname + '/lista.json')).reportes); await ctx.route(/srv1574556/, m.manejar);
+  await ctx.route(/conservacion\/uploads/, r => r.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64') }));
+  const pg = await ctx.newPage(); const err = []; pg.on('pageerror', e => err.push(e.message));
+  await pg.goto(U + '#/despacho'); await z(6000);
+  const capas = pg.locator('section[aria-label="Capas"]');
+  ver('Botones de capas con su total', (await capas.innerText()).includes('Puentes y Gasas CEGREP') && (await capas.innerText()).includes('1,581') && (await capas.innerText()).includes('14,508'));
+  await capas.getByRole('button', { name: /Puentes y Gasas CEGREP/ }).click(); await z(2500);
+  const txt = async () => (await capas.innerText()).replace(/\s+/g, ' ');
+  ver('CEGREP: carga los 1,581 puntos', /mostrando 1,581 de 1,581/.test(await txt()), (await txt()).match(/mostrando[^·]*/)?.[0]);
+  const sel = l => capas.locator(`label:has-text("${l}") select`).first();
+  await sel('Diagnóstico').selectOption('BACHE'); await z(800);
+  ver('CEGREP: filtro Diagnóstico = BACHE', /mostrando 629 de 1,581/.test(await txt()), (await txt()).match(/mostrando[^·]*/)?.[0]);
+  const opsAlc = await sel('Alcaldía').locator('option').allInnerTexts(); ver('Las opciones traen conteo y se ajustan', opsAlc.some(o => /Iztapalapa \(\d+\)/.test(o)), opsAlc.slice(0, 4).join(' | '));
+  // reducir a un punto y tocarlo
+  const vias = await sel('Vialidad').locator('option').evaluateAll(o => o.map(x => [x.value, x.textContent]));
+  const una = vias.find(([v, t]) => v && / \(1\)$/.test(t)); await sel('Vialidad').selectOption(una[0]); await z(800); await capas.getByLabel(/Ver solo las capas/).check(); await capas.getByRole('button', { name: 'Ver en mapa' }).click(); await z(1500);
+  const bx = await pg.locator('section[aria-label="Mapa de reportes"]').boundingBox();
+  await pg.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); await z(1200);
+  const pop = await pg.locator('.iu16-pop').innerText().catch(() => '');
+  ver('Tocar un punto muestra sus datos', pop.toUpperCase().includes('PUENTES Y GASAS CEGREP') && pop.toUpperCase().includes(una[0].toUpperCase()) && /ID/.test(pop), pop.split('\n').slice(0, 3).join(' / '));
+  ver('Y su foto (si tiene)', (await pg.locator('.iu16-pop img').count()) <= 1);
+  await pg.screenshot({ path: __dirname + '/m16_1_cegrep.png' });
+  await capas.getByRole('button', { name: /^Limpiar/ }).click(); await capas.getByLabel(/Ver solo las capas/).uncheck(); await z(600);
+  const dl = pg.waitForEvent('download'); await sel('Diagnóstico').selectOption('JUNTA DE PUENTE DAÑADA'); await z(500); await capas.getByRole('button', { name: 'CSV' }).first().click(); const d = await dl;
+  const csv = fs.readFileSync(await d.path(), 'utf8').trim().split(/\r?\n/); ver('CSV de lo filtrado', csv.length === 354 && csv[0].includes('LATITUD') && csv[0].includes('DIAGNÓSTICO'), `${csv.length - 1} filas`);
+  // 52 vialidades
+  const t0 = Date.now(); await capas.getByRole('button', { name: /Diagnóstico 52 vialidades/ }).click();
+  await pg.waitForFunction(() => /mostrando 14,508 de 14,508/.test(document.querySelector('section[aria-label="Capas"]').innerText.replace(/\s+/g, ' ')), null, { timeout: 20000 });
+  ver('52 vialidades: carga los 14,508 puntos', true, `${Date.now() - t0} ms`);
+  ver('Al activar otra capa, los filtros de la primera se pliegan', await capas.locator('div.border-t').nth(0).locator('select').count() === 0 && await capas.getByRole('button', { name: /^Filtros/ }).count() === 1);
+  await pg.screenshot({ path: __dirname + '/m16_3_plegado.png' });
+  const v52 = capas.locator('div.border-t').nth(1);
+  await v52.locator('label:has-text("Elemento") select').selectOption('ARBOLADO'); await z(1000);
+  ver('52 vialidades: filtro Elemento = ARBOLADO', /mostrando 4,800 de 14,508/.test(await v52.innerText().then(t => t.replace(/\s+/g, ' '))));
+  await capas.getByLabel(/Ver solo las capas/).check(); await z(1200);
+  const marcas = await pg.evaluate(() => document.querySelectorAll('.leaflet-marker-icon').length);
+  ver('«Ver solo las capas» oculta los reportes del mapa', marcas === 0, String(marcas));
+  await pg.screenshot({ path: __dirname + '/m16_2_v52.png' });
+  await capas.getByRole('button', { name: /Puentes y Gasas CEGREP/ }).click(); await z(800);
+  ver('Apagar una capa la quita', !(await txt()).includes('mostrando 353') && (await txt()).includes('Diagnóstico 52 vialidades'));
+  ver('Sin errores JS', !err.length, JSON.stringify(err));
+  console.log(`\n${ok} bien, ${mal} mal`); await b.close();
+})();
