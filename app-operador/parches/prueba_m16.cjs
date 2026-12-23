@@ -1,4 +1,4 @@
-// m16: capas CEGREP y 52 vialidades en el Área de control. Servidor simulado; requiere lista.json.
+// m16 a m20: capas CEGREP y 52 vialidades en el Área de control (desde m21 CEGREP ya no es capa; ver prueba_m21). Servidor simulado; requiere lista.json.
 const { chromium } = require('playwright-core'); const fs = require('fs'); const { crearMock } = require('./mock_api.cjs');
 const U = process.argv[2] || 'http://127.0.0.1:8021/'; const z = ms => new Promise(r => setTimeout(r, ms));
 let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.log(c ? '✓' : '✗', n, d); };

@@ -1,7 +1,7 @@
 {
-  "name": "Incidencias Urbanas · SOBSE",
-  "short_name": "Incidencias",
-  "description": "Captura en campo, atención y seguimiento de incidencias urbanas de la Secretaría de Obras y Servicios de la Ciudad de México.",
+  "name": "Diagnóstico Urbano · SOBSE",
+  "short_name": "Diagnóstico",
+  "description": "Captura en campo, atención y seguimiento del diagnóstico urbano de la Secretaría de Obras y Servicios de la Ciudad de México.",
   "id": "./",
   "start_url": "./#/campo",
   "scope": "./",

@@ -1,7 +1,7 @@
 // m10: Área de control — filtro Datos, editar, fotos, eliminar. Servidor simulado; requiere lista.json, t.jpg y playwright-core.
 const { chromium } = require('playwright-core'); const fs = require('fs'); const { crearMock } = require('./mock_api.cjs');
 const TODO = JSON.parse(fs.readFileSync(__dirname + '/lista.json')).reportes; const LISTA = TODO.filter(r => r.dispositivo !== 'DEMO');
-const GAEL = JSON.parse(fs.readFileSync(process.env.HOME + '/Desktop/SIG_Incidencias/historico-gael/gael_historico.json')).map(({ _foto_local, ...r }) => ({ ...r, foto_panoramica: _foto_local ? 'api/evidencias/x.jpg' : undefined }));
+const GAEL = JSON.parse(fs.readFileSync(__dirname + '/gael.json')); // registros HIS- de GET /reportes
 const U = process.argv[2] || 'http://127.0.0.1:8010/', S = __dirname + '/m10_'; const z = ms => new Promise(r => setTimeout(r, ms));
 let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.log(c ? '✓' : '✗', n, d); };
 const foto = r => !!(r.foto_panoramica || r.foto_detalle || (r.fotos_adicionales || []).some(f => f && f.foto));
@@ -15,7 +15,7 @@ const foto = r => !!(r.foto_panoramica || r.foto_detalle || (r.fotos_adicionales
   const todos = [...GAEL, ...LISTA];
   await pg.getByRole('tab', { name: /^Todas/ }).click();
   
-  await pg.getByLabel('Datos').selectOption('sininfo'); await z(800);
+  await pg.getByRole('button', { name: /^Sin información/ }).click(); await z(800);
   ver('Datos: sin información', await cuenta('Todas') === todos.filter(r => !r.tipo || !(r.dano || r.tipo_otro) || !(r.calle || '').trim()).length, String(await cuenta('Todas')));
   await pg.screenshot({ path: S + '1_filtro.png' });
   // editar un reporte sin atender de la app
@@ -50,7 +50,7 @@ const foto = r => !!(r.foto_panoramica || r.foto_detalle || (r.fotos_adicionales
   await pg.getByRole('tab', { name: /^Todas/ }).click(); await pg.getByLabel('Buscar').fill(folio); await z(800);
   ver('Eliminado ya no aparece en la lista', await cuenta('Todas') === 0);
   // histórico GAEL sin diagnóstico: completar
-  await pg.getByRole('button', { name: /^Limpiar/ }).click(); await pg.getByLabel('Datos').selectOption('sininfo'); await pg.getByLabel('Origen').selectOption('his'); await z(1000);
+  await pg.getByRole('button', { name: /^Limpiar/ }).click(); await pg.getByRole('button', { name: /^Sin información/ }).click(); await pg.getByLabel('Origen').selectOption('p:merced 2000'); await z(1000);
   await pg.locator('aside[aria-label="Lista de reportes"] button[type=button]').first().click(); await z(1500);
   const hf = ((await pg.locator('[role=dialog]').innerText()).match(/HIS-[A-Z]+-\d{8}-[A-C]\d{4}/) || [])[0];
   await pg.locator('[role=dialog]').getByRole('button', { name: 'Editar información' }).click(); await z(400);

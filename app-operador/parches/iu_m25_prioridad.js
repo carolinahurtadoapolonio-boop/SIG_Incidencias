@@ -1,0 +1,6 @@
+iuPrioCat=__PRIO__,
+iuLegado=__LEGADO__,
+iuPrioOrden={inminente:3,alto:2,medio:1,bajo:0},
+iuPrioDe=e=>{let t=null;for(let n of [e?.dano,...e?.danos_adicionales||[]]){let r=iuPrioCat[iuLegado[n]||n];r&&(!t||iuPrioOrden[r]>iuPrioOrden[t])&&(t=r)}return t},
+iuCatalogar=e=>{if(!e)return e;let t=iuLegado[e.dano]?{...e,dano:iuLegado[e.dano]}:e;(t.danos_adicionales||[]).some(e=>iuLegado[e])&&(t={...t,danos_adicionales:[...new Set(t.danos_adicionales.map(e=>iuLegado[e]||e))]});let n=t.dispositivo===`SOBSE-CAMPO`?null:iuPrioDe(t);return n&&n!==t.nivel_riesgo?{...t,nivel_riesgo:n}:t},
+iuAyer=()=>{let e=new Date;return e.setHours(0,0,0,0),e.setDate(e.getDate()-1),e.getTime()},

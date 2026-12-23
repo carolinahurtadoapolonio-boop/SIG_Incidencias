@@ -75,7 +75,7 @@ const cuenta = async (pg, et) => Number((await pg.getByRole('tab', { name: new R
   const t3 = await pg.locator('[role=dialog]').innerText().catch(() => '');
   ver('Cerrada: sello Atendida, sin botones', t3.includes('Atendida') && !t3.includes('Canalizar a un área') && !t3.includes('Reabrir'));
   await pg.screenshot({ path: S + '5_atendida.png' });
-  await pg.locator('[role=dialog]').getByRole('button', { name: /Volver al mapa/ }).click(); await z(500);
+  await pg.locator('[role=dialog]').getByRole('button', { name: /^Volver/ }).click(); await z(500);
   ver('Volver cierra el panel', !(await pg.locator('[role=dialog]').count()));
   await pg.goto(U + '#/mando'); await z(4000);
   ver('#/mando abre Área de control', (await pg.locator('h1').innerText()).includes('Área de control'));

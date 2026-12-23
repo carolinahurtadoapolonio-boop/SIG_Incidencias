@@ -12,10 +12,10 @@ let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.l
   await pg.evaluate(() => { localStorage.setItem('sobse_iu_pendientes', '["IU-PENDIENTE-1"]'); localStorage.setItem('prueba_m13', 'sigue'); });
   await pg.reload(); await z(10000);
   const sw = await pg.evaluate(async () => ({ regs: (await navigator.serviceWorker.getRegistrations()).length, caches: await caches.keys(), ctl: !!navigator.serviceWorker.controller }));
-  ver('Service worker activo y caché creada', sw.regs === 1 && sw.ctl && sw.caches.includes('sobse-incidencias-v14-m13'), JSON.stringify(sw));
+  ver('Service worker activo y caché creada', sw.regs === 1 && sw.ctl && sw.caches.some(c => /^sobse-incidencias-v\d+-m\d+$/.test(c)), JSON.stringify(sw));
   ver('Sin versión nueva: no hay aviso', !(await pg.locator('.iu13-aviso').count()));
   // se publica una versión nueva
-  fs.writeFileSync(DIR + '/index.html', idx.replace(/mejoras-m13 \([^)]*\)/, 'mejoras-m14 (prueba)'));
+  fs.writeFileSync(DIR + '/index.html', idx.replace(/mejoras-m\d+ \([^)]*\)/, 'mejoras-m99 (prueba)'));
   await pg.evaluate(() => window.__iuRevisarVersion()); await z(1500);
   ver('Versión nueva publicada: aparece el aviso', await pg.locator('.iu13-aviso').isVisible(), await pg.locator('.iu13-aviso').innerText().catch(() => ''));
   await pg.screenshot({ path: __dirname + '/m13_aviso.png' });
@@ -26,7 +26,7 @@ let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.l
   // Actualizar
   await pg.evaluate(() => window.__iuActualizar()); await pg.waitForURL(/\?u=\d+#\/campo/, { timeout: 15000 }); await z(8000);
   const tras = await pg.evaluate(() => ({ v: document.querySelector('meta[name=iu-version]').content, pend: localStorage.getItem('sobse_iu_pendientes'), p: localStorage.getItem('prueba_m13'), url: location.href }));
-  ver('Actualizar: recarga con la versión nueva', tras.v === 'mejoras-m14 (prueba)', tras.v);
+  ver('Actualizar: recarga con la versión nueva', tras.v === 'mejoras-m99 (prueba)', tras.v);
   ver('Actualizar: no borra los datos guardados del celular', tras.p === 'sigue', JSON.stringify(tras));
   ver('Actualizar: vuelve a la misma pantalla', /#\/campo$/.test(tras.url), tras.url);
   const sw2 = await pg.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length); ver('El service worker se vuelve a registrar', sw2 === 1);

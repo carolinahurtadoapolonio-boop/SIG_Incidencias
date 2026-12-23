@@ -1,0 +1,52 @@
+// m19: subir la carpeta de un predio. Requiere lista.json, gael.json y fx/ (fixture_carpeta.py).
+const { chromium } = require('playwright-core'); const fs = require('fs'); const { crearMock } = require('./mock_api.cjs');
+const L = [...JSON.parse(fs.readFileSync(__dirname + '/gael.json')), ...JSON.parse(fs.readFileSync(__dirname + '/lista.json')).reportes];
+const U = process.argv[2], z = ms => new Promise(r => setTimeout(r, ms)); const N = L.length;
+let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.log(c ? '✓' : '✗', n, d); };
+(async () => {
+  const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block', acceptDownloads: true });
+  const m = crearMock(JSON.parse(JSON.stringify(L))); let corte = false; await ctx.route(/srv1574556/, r => { if (corte && m.st.fotos >= 8) m.st.caido = true; return m.manejar(r); });
+  const pg = await ctx.newPage(); const err = []; pg.on('pageerror', e => err.push(e.message));
+  await pg.goto(U + '#/despacho'); await z(6000); const dlg = pg.locator('[aria-label="Importar incidencias"]');
+  const elegir = async c => { await pg.getByRole('button', { name: 'Importar', exact: true }).click(); await z(300); await dlg.locator('input[aria-label="Elegir carpeta"]').setInputFiles(__dirname + '/fx/' + c); await z(2500); };
+  await pg.getByRole('button', { name: 'Importar', exact: true }).click(); await z(400); await pg.screenshot({ path: __dirname + '/m19_0.png' }); await dlg.getByRole('button', { name: 'Cerrar' }).or(dlg.getByRole('button', { name: 'Cancelar' })).first().click();
+  await elegir('Atlampa'); const t = await dlg.innerText(); await pg.screenshot({ path: __dirname + '/m19_1.png' });
+  const nom = dlg.getByLabel('Predio (nombre de la carpeta)');
+  ver('El predio toma el nombre de la carpeta', (await nom.inputValue()) === 'Atlampa', await nom.inputValue());
+  const tabla = (await dlg.locator('tbody tr').allInnerTexts()).map(x => x.replace(/\s*\t\s*/g, '|')); console.log('   ' + tabla.join('\n   '));
+  ver('Lee 8 CSV + 2 hojas de Excel y avisa del que no sirve', tabla.length === 11 && tabla.some(x => /resumen.*latitud/.test(x)), String(tabla.length));
+  const bt = dlg.getByRole('button', { name: /^Subir / }); const tb = await bt.innerText();
+  ver('10+5+2+2+2+2+3 = 26 nuevas', /^Subir 26 incidencias y 24 fotos a «Atlampa»$/.test(tb), tb);
+  const dl = pg.waitForEvent('download'); await dlg.getByRole('button', { name: 'Descargar la revisión' }).click(); const rv = fs.readFileSync(await (await dl).path(), 'utf8');
+  ver('Revisión: fuera de CDMX, repetidas, foto faltante y diagnóstico raro', ['fuera de la Ciudad', 'repetida en', '20261215190000.jpg no está', 'COSA RARA'].every(x => rv.includes(x)));
+  // se cae la conexión a media subida
+  m.st.fotos = 0; corte = true;
+  await bt.click(); await dlg.getByRole('button', { name: 'Continuar' }).waitFor({ timeout: 60000 }); ver('Si se cae la conexión avisa y deja continuar', (await dlg.innerText()).includes('Se interrumpió la subida'), `${m.st.fotos} fotos antes de caer`);
+  await pg.screenshot({ path: __dirname + '/m19_2.png' }); corte = false; m.st.caido = false;
+  await dlg.getByRole('button', { name: 'Continuar' }).click(); await dlg.waitFor({ state: 'detached', timeout: 60000 }); await z(4000);
+  const A = m.st.reportes.filter(r => r.predio === 'Atlampa'); const g = (id, e) => A.find(r => r.importacion.id === String(id) && r.tipo.endsWith(e)) || {};
+  ver('26 en el servidor, sin duplicar', A.length === 26 && m.st.reportes.length === N + 26 && new Set(m.st.reportes.map(r => r.folio)).size === N + 26, `${A.length} / ${m.st.reportes.length}`);
+  ver('No repite las fotos ya subidas', m.st.fotos <= 24 + 4, String(m.st.fotos));
+  const x = g(1, 'carpeta_asfaltica'); ver('Bache completo', x.dano?.endsWith('__bache') && x.brigada === 'A' && x.largo_m === 2 && x.profundidad_m === .1 && x.material_elemento && x.atiende?.[0] === 'DGOIV' && /^HIS-/.test(x.folio) && x.atencion.motivo_cierre === 'historico' && x.fecha_hora === '2026-12-15 10:01' && x.colonia === '09015' && /evidencias/.test(x.foto_panoramica), `${x.folio} ${x.fecha_hora} ${x.colonia} ${x.material_elemento}`);
+  const dx = [[2, 'carpeta_asfaltica', 'acocodrilamiento'], [6, 'carpeta_asfaltica', 'ahuellamiento'], [23, 'registro', 'tapa_danada'], [30, 'senalizacion_vertical', 'dano_estructural'], [1, 'luminaria', 'existente'], [2, 'luminaria', 'dano_estructural'], [3, 'banqueta', 'dano_estructural'], [4, 'banqueta', 'dano_funcional'], [5, 'problematica', 'contaminacion_fisica'], [40, 'arbolado', 'falta_de_mantenimiento'], [42, 'poste', 'dano_estetico']];
+  const no = dx.filter(([i, e, d]) => !g(i, e).dano?.endsWith('__' + d)); ver('Diagnósticos de SW Maps → catálogo', !no.length, JSON.stringify(no));
+  ver('«Existente» queda en inventario', g(1, 'luminaria').atencion?.motivo_cierre === 'inventario' && g(20, 'registro').atencion?.motivo_cierre === 'inventario');
+  ver('Diagnóstico desconocido entra y conserva lo capturado', !g(24, 'registro').dano && g(24, 'registro').descripcion?.includes('COSA RARA'));
+  ver('Brigada B por subcarpeta', A.filter(r => r.brigada === 'B').length === 9, String(A.filter(r => r.brigada === 'B').length));
+  ver('Mismo nombre de foto en A y B: son fotos distintas', g(8, 'carpeta_asfaltica').foto_panoramica !== g(1, 'luminaria').foto_panoramica);
+  ver('Filtra por el predio al terminar', (await pg.getByLabel('Origen').inputValue()) === 'p:atlampa' && (await pg.getByRole('tab', { name: /^Todas/ }).innerText()).includes('24'), (await pg.getByRole('tab', { name: /^Todas/ }).innerText()) + ' con foto');
+  ver('Sin información solo cuenta lo que de verdad falta', /\(2\)/.test(await pg.getByRole('button', { name: /^Sin información/ }).innerText()), await pg.getByRole('button', { name: /^Sin información/ }).innerText());
+  ver('Personal no muestra el predio', !(await pg.getByLabel(/^Personal/).locator('option').allInnerTexts()).some(o => /Atlampa/.test(o)));
+  await pg.locator('aside[aria-label="Lista de reportes"] button[type=button]').first().click(); await z(1500); await pg.screenshot({ path: __dirname + '/m19_3.png' }); await pg.locator('[role=dialog]').getByRole('button', { name: /^Volver/ }).click(); await z(400);
+  // otra vez la misma, ahora con la foto que faltaba
+  fs.copyFileSync(__dirname + '/t.jpg', __dirname + '/fx/Atlampa/ATLAMPA A 151226 GERARDO  CSV/Photos/20261215190000.jpg');
+  await elegir('Atlampa'); const t2 = await dlg.getByRole('button', { name: /^Subir |Nada/ }).innerText(); ver('Subirla otra vez solo completa la foto que faltaba', t2 === 'Subir 1 incidencia y 1 foto a «Atlampa»', t2);
+  await dlg.getByRole('button', { name: /^Subir / }).click(); await dlg.waitFor({ state: 'detached', timeout: 30000 }); await z(1500);
+  const r9 = m.st.reportes.find(r => r.predio === 'Atlampa' && r.importacion.id === '9'); ver('Foto completada, mismo reporte', !!r9.foto_panoramica && m.st.reportes.length === N + 26 && r9.atencion.estado === 'cerrado');
+  fs.unlinkSync(__dirname + '/fx/Atlampa/ATLAMPA A 151226 GERARDO  CSV/Photos/20261215190000.jpg');
+  await z(2000); await elegir('MERCED 2000 A 271126 GERARDO  CSV'); const t3 = await dlg.getByRole('button', { name: /^Subir |Nada/ }).innerText();
+  ver('Merced 2000: reconoce el predio y lo ya cargado', (await nom.inputValue()) === 'Merced 2000' && /^Subir 2 incidencias .* a «Merced 2000»$/.test(t3), `${await nom.inputValue()} · ${t3}`); await pg.screenshot({ path: __dirname + '/m19_4.png' });
+  ver('Brigada A desde el nombre de la carpeta', /\tA\t/.test((await dlg.locator('tbody tr').allInnerTexts())[0]));
+  ver('Sin errores JS', !err.length, JSON.stringify(err)); console.log(`\n${ok} bien, ${mal} mal`); await b.close();
+})();
