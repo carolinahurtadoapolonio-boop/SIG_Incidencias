@@ -1,0 +1,9 @@
+﻿LATITUD,LONGITUD,ELEMENTO,DIAGNOSTICO,PRIORIDAD,VIALIDAD,REFERENCIA,DESCRIPCION,FECHA,HORA,REPORTO,ORIGEN,MATERIAL,LARGO,ANCHO,PROFUNDIDAD,FOLIO_ORIGEN
+19.432608,-99.133209,Superficie de rodadura,Bache,P2,Av. 5 de Mayo,Esq. Bolívar,Bache frente al 20,15/12/2026,10:30,Ana López,oficio,Mezcla asfáltica,1,0.8,0.1,OF-1
+19.4280,-99.1400,SUPERFICIE DE RODADURA,bache,p1,Calle Ayuntamiento,,,14/12/2026,,,ciudadano,,,,,OF-2
+19.4300,-99.1350,Luminaria,Existente,,Eje Central,,Inventario,,,,,,,,,OF-3
+19.9,-99.1,Superficie de rodadura,Bache,P3,Fuera,,,,,,,,,,,OF-4
+19.43,-99.13,Fuente danzarina,Bache,P3,X,,,,,,,,,,,OF-5
+19.43,-99.13,Superficie de rodadura,Bache,Urgentísimo,X,,,,,,,,,,,OF-6
+19.431,-99.131,Superficie de rodadura,,P3,,,,31/02/2026,,,,,,,,OF-1
+19.4310,-99.1320,Superficie de rodadura,,,,,,,,,,,,,,
