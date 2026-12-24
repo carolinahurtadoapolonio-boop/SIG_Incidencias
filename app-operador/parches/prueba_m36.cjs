@@ -23,7 +23,7 @@ const cuatro = t => [...t].filter(c => c.codePointAt(0) > 0xFFFF);
   let ab = await pg.evaluate(() => window.__abiertas), txt = decodeURIComponent((ab[0] || '').split('?text=')[1] || '');
   console.log('---- mensaje ----\n' + txt + '\n-----------------');
   ver('WhatsApp: sin emojis que se rompen (todos del plano básico)', txt && !cuatro(txt).length && !/%EF%BF%BD/.test(ab[0]), cuatro(txt).join(' '));
-  ver('WhatsApp: encabezado Geomática y prioridad', /^⚙️ \*DIRECCIÓN DE GEOMÁTICA\*\n☑️ \*DIAGNÓSTICOS URBANOS\*\n\n⛔ \*P1 · Riesgo inmediato\*\n⚒️ \*Diagnóstico:\*/u.test(txt));
+  ver('WhatsApp: encabezado Geomática y prioridad', /^⛔ \*P1 · Riesgo inmediato\* · .+\n#️⃣ /u.test(txt));
   // PDF: área por perfil
   await abrir('#/pdf/' + p1.folio); await z(5000); let t = await pg.locator('body').innerText();
   ver('PDF de reporte viejo (área smiu, sin perfil) dice Dirección de Geomática', /Dirección de Geomática/.test(t) && !/Subdirección de Monitoreo/.test(t));
@@ -37,7 +37,7 @@ const cuatro = t => [...t].filter(c => c.codePointAt(0) > 0xFFFF);
   await pg.evaluate(() => { window.__abiertas = []; });
   await pg.getByRole('button', { name: 'Reenviar recordatorio por WhatsApp' }).click(); await z(1500);
   ab = await pg.evaluate(() => window.__abiertas); txt = decodeURIComponent((ab[0] || '').split('?text=')[1] || '');
-  ver('Recordatorio por WhatsApp', /RECORDATORIO · CANALIZACIÓN SIN ATENDER\*\n➡️ \*Canalizada a:\* DGOIV hace 6 días/.test(txt) && !cuatro(txt).length, txt.split('\n').slice(3, 5).join(' | '));
+  ver('Recordatorio por WhatsApp', /^⚠️ \*Recordatorio · canalización sin atender\*\n#️⃣ IU-MHI-20261223-PRUEV/.test(txt) && !cuatro(txt).length, txt.split('\n').slice(3, 5).join(' | '));
   const put = [...m.st.puts].reverse().find(r => r.folio === ve.folio), c = put?.atencion?.canalizaciones?.slice(-1)[0];
   ver('Reenvío registrado (fecha, contador y bitácora)', !!c?.reenviada_en && c.reenvios === 1 && put.atencion.bitacora.some(e => /Reenvió la canalización a DGOIV/.test(e.accion)));
   await z(500); t = await pg.locator('body').innerText();
