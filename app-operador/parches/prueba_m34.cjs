@@ -19,11 +19,11 @@ const INIT = () => { window.__abiertas = []; window.open = u => { window.__abier
   const panel = pg.locator('[role=dialog]');
   await panel.getByRole('button', { name: /Alerta P1 por WhatsApp/ }).click(); await z(800);
   let txt = decodeURIComponent(((await pg.evaluate(() => window.__abiertas))[0] || '').replace('https://web.whatsapp.com/send?text=', ''));
-  ver('WhatsApp de Emilio dice INCIDENCIAS URBANAS', /^🛰️ \*DIRECCIÓN DE GEOMÁTICA\*\n🔎 \*INCIDENCIAS URBANAS\*/u.test(txt), txt.split('\n')[1]);
+  ver('WhatsApp de Emilio dice INCIDENCIAS URBANAS', /^⚙️ \*SUBDIRECCIÓN DE MONITOREO DE INCIDENCIAS URBANAS\*\n☑️ \*INCIDENCIAS URBANAS\*/u.test(txt), txt.split('\n')[1]);
   await pg.getByLabel(/^Perfil/).selectOption(''); await pg.goto(U + '#/despacho/' + DU.folio); await z(2500);
   await panel.getByRole('button', { name: /Alerta P1 por WhatsApp/ }).click(); await z(800);
   txt = decodeURIComponent(((await pg.evaluate(() => window.__abiertas)).slice(-1)[0] || '').replace('https://web.whatsapp.com/send?text=', ''));
-  ver('WhatsApp normal dice DIAGNÓSTICOS URBANOS', /\n🔎 \*DIAGNÓSTICOS URBANOS\*/u.test(txt));
+  ver('WhatsApp normal dice DIAGNÓSTICOS URBANOS', /^⚙️ \*DIRECCIÓN DE GEOMÁTICA\*\n☑️ \*DIAGNÓSTICOS URBANOS\*/u.test(txt));
   await panel.getByRole('button', { name: 'Editar información' }).click(); await z(500);
   await panel.locator('label', { hasText: /^Perfil/ }).locator('select').selectOption('iu'); await panel.getByRole('button', { name: 'Guardar cambios' }).click(); await z(2500);
   const r = m.st.puts.filter(x => x.folio === DU.folio).slice(-1)[0];

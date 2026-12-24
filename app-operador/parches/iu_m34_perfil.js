@@ -3,3 +3,4 @@ iuPerfiles={du:{nombre:`Diagnóstico Urbano`,wa:`DIAGNÓSTICOS URBANOS`,pdf:`Rep
 iuPerfilDe=e=>e?.perfil===`iu`?`iu`:`du`,
 iuPerfilOpc=[[`du`,`Diagnóstico Urbano`],[`iu`,`Incidencias Urbanas · Emilio Banda`]],
 iuPerfilElegir=({valor:e,onChange:t})=>(0,H.jsxs)(`div`,{className:`space-y-1.5`,children:[(0,H.jsx)(`p`,{className:Yr,children:(0,H.jsx)(`span`,{children:`Perfil`})}),(0,H.jsx)(`div`,{className:`flex flex-col gap-2`,role:`radiogroup`,"aria-label":`Perfil`,children:iuPerfilOpc.map(([n,r])=>(0,H.jsx)(`button`,{type:`button`,role:`radio`,"aria-checked":(e===`iu`?`iu`:`du`)===n,onClick:()=>t(n),className:`iu34-op`,children:r},n))})]}),
+iuAreaDe=e=>F.find(t=>t.name===(iuPerfilDe(e)===`iu`?`smiu`:`geomatica`))||F[0],
