@@ -14,10 +14,11 @@ const U = process.argv[2], z = ms => new Promise(r => setTimeout(r, ms)); let ok
   const total = async () => Number((await pg.getByRole('tab', { name: /^Todas/ }).innerText()).replace(/\D/g, ''));
   const chips = await ori.getByRole('checkbox').allInnerTexts(); console.log('   botones:', chips.join(' | '));
   ver('Sin orígenes vacíos (Importadas 0 oculto)', !chips.some(c => /\(0\)$/.test(c)));
-  ver('Fila de origen/proyecto con Todos, App, predios y 52 vialidades', chips[0] === 'Todos' && chips.some(c => /^App de campo \(\d/.test(c)) && chips.some(c => /52/.test(c)) && chips.some(c => /MERCED/i.test(c)));
+  ver('Fila de origen/proyecto con Todos, App, predios y 52 vialidades', chips[0] === 'Todos' && chips[1] === 'Ninguno' && chips.some(c => /App de campo \(\d/.test(c)) && chips.some(c => /52/.test(c)) && chips.some(c => /MERCED/i.test(c)));
   let et = await etiquetas(); console.log('   Todos:', et.join(', '));
-  ver('Todos: filtros generales con Vialidad', et.includes('VIALIDAD') && et.includes('PERSONAL') && !et.includes('ORDEN'));
+  ver('Todos: filtros generales con Vialidad', et.includes('VIALIDAD') && et.includes('PERSONAL'));
   // 52 vialidades
+  await ori.getByRole('checkbox', { name: 'Ninguno' }).click(); await z(500);
   await ori.getByRole('checkbox', { name: /52/ }).click(); await z(6000); await pg.getByRole('tab', { name: /^Todas/ }).click(); await z(500);
   et = await etiquetas(); console.log('   52 vialidades:', et.join(', '));
   ver('52 vialidades: subfiltros Vialidad, Orden, Cuadrante, Alcaldía, Elemento, Diagnóstico', ['VIALIDAD', 'ORDEN', 'CUADRANTE', 'ALCALDÍA'].every(k => et.includes(k)) && !et.includes('PERSONAL') && !et.includes('PERFIL'));

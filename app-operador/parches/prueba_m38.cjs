@@ -15,9 +15,9 @@ const num = s => Number(String(s).replace(/\D/g, ''));
   await todas();
   ver('Simbología visible con resumen (registros = lista)', await simb.count() === 1 && await reg() === await lista(), `${await reg()} / ${await lista()}`);
   // orígenes múltiples
-  const chip = n => ori.getByRole('checkbox', { name: n });
-  const app = num((await chip(/App de campo/).innerText()).match(/\(([\d,]+)\)/)[1]);
-  await chip(/App de campo/).click(); await z(600); await chip(/CEGREP/).click(); await z(800);
+  const chip = n => ori.getByRole('checkbox', typeof n === 'string' ? { name: n, exact: true } : { name: n });
+  const app = num((await chip(/App de campo/).innerText()).match(/\(([\d,]+)\)/)[1]); await todas();
+  await chip('Ninguno').click(); await z(600); await chip(/App de campo/).click(); await z(600); await chip(/CEGREP/).click(); await z(800);
   const ceg = num((await chip(/CEGREP/).innerText()).match(/\(([\d,]+)\)/)[1]);
   let n = await todas(); ver('Dos orígenes a la vez (App + CEGREP)', n === app + ceg && await chip(/App de campo/).getAttribute('aria-checked') === 'true' && await chip(/CEGREP/).getAttribute('aria-checked') === 'true', `${n} = ${app} + ${ceg}`);
   await chip(/52 vialidades/).click(); await z(6000); n = await todas();
