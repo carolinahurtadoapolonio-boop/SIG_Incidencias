@@ -1,0 +1,51 @@
+// m34: nombre «Diagnóstico Urbano» y perfil «Incidencias Urbanas · Emilio Banda». Requiere lista.json.
+const { chromium } = require('playwright-core'); const fs = require('fs'); const { crearMock } = require('./mock_api.cjs');
+const L = JSON.parse(fs.readFileSync(__dirname + '/lista.json')).reportes.filter(r => r.dispositivo !== 'DEMO');
+const U = process.argv[2], z = ms => new Promise(r => setTimeout(r, ms)); let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.log(c ? '✓' : '✗', n, d); };
+const base = L.find(r => r.foto_panoramica && !r.predio && r.dispositivo === 'SOBSE-CAMPO' && r.atencion);
+const hacer = (folio, perfil) => { const r = JSON.parse(JSON.stringify(base)); Object.assign(r, { folio, perfil, nivel_riesgo: 'inminente', inicio: new Date().toISOString(), fin: new Date().toISOString() }); r.atencion = { estado: 'nuevo', canalizaciones: [], bitacora: [] }; delete r.estatus; if (!perfil) delete r.perfil; return r; };
+const IU = hacer('IU-MHI-20261223-EBAN1', 'iu'), DU = hacer('IU-MHI-20261223-DUUU1');
+const INIT = () => { window.__abiertas = []; window.open = u => { window.__abiertas.push(u); return null; }; };
+(async () => {
+  const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' }); const err = [];
+  const m = crearMock(JSON.parse(JSON.stringify([IU, DU, ...L])));
+  const pc = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' }); await pc.route(/srv1574556/, m.manejar); await pc.addInitScript(INIT);
+  const pg = await pc.newPage(); pg.on('pageerror', e => err.push(e.message)); pg.on('dialog', d => d.accept());
+  await pg.goto(U + '#/despacho'); await z(6000);
+  await pg.getByRole('tab', { name: /^Todas/ }).click(); await pg.getByLabel(/^Perfil/).selectOption('iu'); await z(800);
+  const n = Number((await pg.getByRole('tab', { name: /^Todas/ }).innerText()).replace(/\D/g, ''));
+  ver('Filtro Perfil: solo Emilio Banda', n === 1, String(n));
+  await pg.locator('aside[aria-label="Lista de reportes"] button[type=button]').first().click(); await z(1500);
+  const panel = pg.locator('[role=dialog]');
+  await panel.getByRole('button', { name: /Alerta P1 por WhatsApp/ }).click(); await z(800);
+  let txt = decodeURIComponent(((await pg.evaluate(() => window.__abiertas))[0] || '').replace('https://web.whatsapp.com/send?text=', ''));
+  ver('WhatsApp de Emilio dice INCIDENCIAS URBANAS', /^⚙️ \*SUBDIRECCIÓN DE MONITOREO DE INCIDENCIAS URBANAS\*\n☑️ \*INCIDENCIAS URBANAS\*/u.test(txt), txt.split('\n')[1]);
+  await pg.getByLabel(/^Perfil/).selectOption(''); await pg.goto(U + '#/despacho/' + DU.folio); await z(2500);
+  await panel.getByRole('button', { name: /Alerta P1 por WhatsApp/ }).click(); await z(800);
+  txt = decodeURIComponent(((await pg.evaluate(() => window.__abiertas)).slice(-1)[0] || '').replace('https://web.whatsapp.com/send?text=', ''));
+  ver('WhatsApp normal dice DIAGNÓSTICOS URBANOS', /^⚙️ \*DIRECCIÓN DE GEOMÁTICA\*\n☑️ \*DIAGNÓSTICOS URBANOS\*/u.test(txt));
+  await panel.getByRole('button', { name: 'Editar información' }).click(); await z(500);
+  await panel.locator('label', { hasText: /^Perfil/ }).locator('select').selectOption('iu'); await panel.getByRole('button', { name: 'Guardar cambios' }).click(); await z(2500);
+  const r = m.st.puts.filter(x => x.folio === DU.folio).slice(-1)[0];
+  ver('Editar: cambia el perfil y queda en bitácora', r && r.perfil === 'iu' && r.atencion.bitacora.some(e => /Perfil: Diagnóstico Urbano → Incidencias Urbanas · Emilio Banda/.test(e.detalle || '')), r?.perfil);
+  const n0 = m.st.puts.length; await panel.getByRole('button', { name: 'Editar información' }).click(); await z(500); await panel.getByRole('button', { name: 'Guardar cambios' }).click(); await z(1500);
+  ver('Editar sin cambios no guarda nada', m.st.puts.length === n0);
+  // PDF
+  await pg.goto(U + '#/pdf/' + IU.folio); await pg.reload(); await z(5000);
+  ver('PDF de Emilio: «Reporte de incidencia urbana»', await pg.locator('.iu31-hojas').getByText('Reporte de incidencia urbana').count() === 1);
+  const du2 = L.find(x => !x.perfil && x.foto_panoramica && !x.predio);
+  await pg.goto(U + '#/pdf/' + du2.folio); await pg.reload(); await z(5000);
+  ver('PDF normal: «Reporte de diagnóstico urbano»', await pg.locator('.iu31-hojas').getByText('Reporte de diagnóstico urbano').count() === 1);
+  // Campo
+  const cel = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', geolocation: { latitude: 19.3, longitude: -99.05 }, permissions: ['geolocation'] }); await cel.route(/srv1574556/, m.manejar);
+  const pm = await cel.newPage(); pm.on('pageerror', e => err.push(e.message)); await pm.goto(U + '#/'); await z(3000); ver('Inicio y título dicen «Diagnóstico Urbano»', /^Diagnóstico Urbano/.test(await pm.title()) && (await (await fetch(U + 'manifest.webmanifest')).json()).short_name === 'Diagnóstico', await pm.title()); await pm.goto(U + '#/campo'); await z(5000);
+  await pm.getByText('Levantar incidencia').first().click(); await z(1000);
+  ver('Mi perfil tiene «Perfil» con las dos opciones', await pm.getByRole('radiogroup', { name: 'Perfil' }).getByRole('radio').count() === 2);
+  ver('Predeterminado: Diagnóstico Urbano', await pm.getByRole('radio', { name: 'Diagnóstico Urbano' }).getAttribute('aria-checked') === 'true');
+  await pm.fill('input[placeholder="Nombre completo"]', 'Prueba Emilio'); await pm.getByRole('radio', { name: /Emilio Banda/ }).click(); await z(200);
+  await pm.screenshot({ path: __dirname + '/m34_perfil.png' });
+  await pm.getByText('Guardar y continuar').click(); await z(1200);
+  const g = await pm.evaluate(() => JSON.parse(localStorage.getItem('sobse_iu_ultimo_responsable') || '{}'));
+  ver('El teléfono recuerda el perfil', g.perfil === 'iu', JSON.stringify(g));
+  ver('Sin errores JS', !err.length, JSON.stringify(err)); console.log(`\n${ok} bien, ${mal} mal`); await b.close();
+})();

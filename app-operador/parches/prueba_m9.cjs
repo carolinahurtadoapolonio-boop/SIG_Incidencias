@@ -1,6 +1,6 @@
 const { chromium } = require('playwright-core'); const fs = require('fs'); const { crearMock } = require('./mock_api.cjs');
 const TODO = JSON.parse(fs.readFileSync(__dirname + '/lista.json')).reportes; const LISTA = TODO.filter(r => r.dispositivo !== 'DEMO');
-const GAEL = JSON.parse(fs.readFileSync(process.env.HOME + '/Desktop/SIG_Incidencias/historico-gael/gael_historico.json')).map(({ _foto_local, ...r }) => ({ ...r, foto_panoramica: 'api/evidencias/x.jpg' }));
+const GAEL = JSON.parse(fs.readFileSync(__dirname + '/gael.json')).filter(r => r.foto_panoramica); // sin foto no se cuenta (m18); registros HIS- de GET /reportes
 const U = process.argv[2] || 'http://127.0.0.1:8009/', S = __dirname + '/cap6_';
 const z = ms => new Promise(r => setTimeout(r, ms));
 let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.log(c ? '✓' : '✗', n, d); };
@@ -15,9 +15,9 @@ const cuenta = async (pg, et) => Number((await pg.getByRole('tab', { name: new R
   ver('Carga todos los reportes', tot === GAEL.length + LISTA.length, `${tot} (esperado ${GAEL.length + LISTA.length})`);
   ver('Sin pestañas de Centro de mando', !(await pg.locator('body').innerText()).includes('Centro de mando'));
   await pg.screenshot({ path: S + '1_inicio.png' });
-  await pg.getByRole('tab', { name: /^Todas/ }).click(); await pg.getByLabel('Origen').selectOption('his');  await pg.getByRole('tab', { name: /^Todas/ }).click(); await z(800);
-  ver('Origen Histórico GAEL', await cuenta(pg, 'Todas') === 2177, String(await cuenta(pg, 'Todas')));
-  ver('Histórico: atendidas + inventario', await cuenta(pg, 'Atendidas') === 997 && await cuenta(pg, 'Inventario') === 1180, `${await cuenta(pg, 'Atendidas')} / ${await cuenta(pg, 'Inventario')}`);
+  await pg.getByRole('tab', { name: /^Todas/ }).click(); await pg.getByLabel('Origen').selectOption('p:merced 2000');  await pg.getByRole('tab', { name: /^Todas/ }).click(); await z(800);
+  ver('Origen Histórico GAEL', await cuenta(pg, 'Todas') === GAEL.length, String(await cuenta(pg, 'Todas')));
+  ver('Histórico: atendidas + inventario', await cuenta(pg, 'Atendidas') === 997 && await cuenta(pg, 'Inventario') === GAEL.length - 997, `${await cuenta(pg, 'Atendidas')} / ${await cuenta(pg, 'Inventario')}`);
   await pg.getByLabel('Desde').fill('2026-11-30'); await pg.getByLabel('Hasta').fill('2026-11-30'); await z(800);
   ver('Fecha 30/11 histórico', await cuenta(pg, 'Todas') === 803, String(await cuenta(pg, 'Todas')));
   await pg.getByLabel('Alcaldía').selectOption({ index: 1 }); await z(600);
@@ -30,11 +30,11 @@ const cuenta = async (pg, et) => Number((await pg.getByRole('tab', { name: new R
   ver('Prioridad P1 (app)', p1 === esperado, `${p1} vs ${esperado}`);
   await pg.getByLabel('Prioridad').selectOption(''); await pg.getByLabel('Origen').selectOption(''); await pg.getByRole('tab', { name: /^Todas/ }).click();
   await pg.getByLabel('Prioridad').selectOption('bajo'); await z(800);
-  const p3 = LISTA.filter(r => (r.nivel_riesgo || 'bajo') !== 'alto' && r.nivel_riesgo !== 'inminente' && r.atencion?.motivo_cierre !== 'inventario').length;
-  ver('P3 sin histórico ni inventario', await cuenta(pg, 'Todas') === p3, `${await cuenta(pg, 'Todas')} vs ${p3}`);
+  const p3 = [...GAEL, ...LISTA].filter(r => (r.nivel_riesgo || 'bajo') !== 'alto' && r.nivel_riesgo !== 'inminente' && r.atencion?.motivo_cierre !== 'inventario').length; // m25: el histórico cuenta
+  ver('P3 (con histórico, sin inventario)', await cuenta(pg, 'Todas') === p3, `${await cuenta(pg, 'Todas')} vs ${p3}`);
   await pg.getByLabel('Prioridad').selectOption('sin'); await z(800);
-  const sinp = GAEL.length + LISTA.filter(r => r.atencion?.motivo_cierre === 'inventario').length;
-  ver('Sin prioridad = histórico + inventario', await cuenta(pg, 'Todas') === sinp, `${await cuenta(pg, 'Todas')} vs ${sinp}`);
+  const sinp = [...GAEL, ...LISTA].filter(r => r.atencion?.motivo_cierre === 'inventario').length; // m25: solo inventario
+  ver('Sin prioridad = inventario', await cuenta(pg, 'Todas') === sinp, `${await cuenta(pg, 'Todas')} vs ${sinp}`);
   await pg.getByLabel('Prioridad').selectOption('');
   const ops = await pg.getByLabel('Personal').locator('option').allInnerTexts(); console.log('  Personal:', ops.length - 1, 'personas');
   await pg.getByLabel('Personal').selectOption({ index: 1 }); await z(800);
@@ -75,7 +75,7 @@ const cuenta = async (pg, et) => Number((await pg.getByRole('tab', { name: new R
   const t3 = await pg.locator('[role=dialog]').innerText().catch(() => '');
   ver('Cerrada: sello Atendida, sin botones', t3.includes('Atendida') && !t3.includes('Canalizar a un área') && !t3.includes('Reabrir'));
   await pg.screenshot({ path: S + '5_atendida.png' });
-  await pg.locator('[role=dialog]').getByRole('button', { name: /Volver al mapa/ }).click(); await z(500);
+  await pg.locator('[role=dialog]').getByRole('button', { name: /^Volver/ }).click(); await z(500);
   ver('Volver cierra el panel', !(await pg.locator('[role=dialog]').count()));
   await pg.goto(U + '#/mando'); await z(4000);
   ver('#/mando abre Área de control', (await pg.locator('h1').innerText()).includes('Área de control'));
@@ -93,8 +93,8 @@ const cuenta = async (pg, et) => Number((await pg.getByRole('tab', { name: new R
   ver('Celular: reporte a pantalla completa', await pc.locator('[role=dialog]').isVisible());
   await pc.screenshot({ path: S + '9_cel_reporte.png' });
   await pg.goto('about:blank'); await pg.goto(U + '#/despacho'); await z(5000);
-  const gael = (await pg.getByLabel('Personal').locator('option').allInnerTexts()).find(o => o.startsWith('Merced 2000 A'));
-  await pg.getByRole('tab', { name: /^Sin atender/ }).click(); await pg.getByLabel('Personal').selectOption({ label: gael }); await z(1200);
+  const gael = (await pg.getByLabel('Brigada').locator('option').allInnerTexts()).find(o => o.startsWith('A ('));
+  await pg.getByRole('tab', { name: /^Sin atender/ }).click(); await pg.getByLabel('Brigada').selectOption({ label: gael }); await z(1200);
   ver('Brigada GAEL: pasa sola a Todas y pinta el mapa', await pg.getByRole('tab', { name: /^Todas/ }).getAttribute('aria-selected') === 'true' && (await pg.locator('body').innerText()).includes('se muestran Todas'), gael);
   await pg.getByRole('tab', { name: /^Sin atender/ }).click(); await z(600);
   ver('Si la persona elige Sin atender a mano, se respeta', await pg.getByRole('tab', { name: /^Sin atender/ }).getAttribute('aria-selected') === 'true');

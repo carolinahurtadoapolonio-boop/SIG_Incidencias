@@ -1,0 +1,6 @@
+iu34Css=(()=>{try{let e=document.createElement(`style`);e.id=`iu-m34-css`,e.textContent=`.iu34-op{height:3rem;padding:0 1rem;border-radius:.75rem;border:1px solid var(--color-arena-300);background:#fff;text-align:left;font-weight:600;width:100%}.iu34-op[aria-checked=true]{border:2px solid var(--color-guinda);color:var(--color-guinda);background:#FDF2F8}`,document.head.appendChild(e)}catch{}})(),
+iuPerfiles={du:{nombre:`Diagnóstico Urbano`,wa:`DIAGNÓSTICOS URBANOS`,pdf:`Reporte de diagnóstico urbano`,cont:`Diagnóstico urbano · continuación`},iu:{nombre:`Incidencias Urbanas · Emilio Banda`,wa:`INCIDENCIAS URBANAS`,pdf:`Reporte de incidencia urbana`,cont:`Incidencia urbana · continuación`}},
+iuPerfilDe=e=>e?.perfil===`iu`?`iu`:`du`,
+iuPerfilOpc=[[`du`,`Diagnóstico Urbano`],[`iu`,`Incidencias Urbanas · Emilio Banda`]],
+iuPerfilElegir=({valor:e,onChange:t})=>(0,H.jsxs)(`div`,{className:`space-y-1.5`,children:[(0,H.jsx)(`p`,{className:Yr,children:(0,H.jsx)(`span`,{children:`Perfil`})}),(0,H.jsx)(`div`,{className:`flex flex-col gap-2`,role:`radiogroup`,"aria-label":`Perfil`,children:iuPerfilOpc.map(([n,r])=>(0,H.jsx)(`button`,{type:`button`,role:`radio`,"aria-checked":(e===`iu`?`iu`:`du`)===n,onClick:()=>t(n),className:`iu34-op`,children:r},n))})]}),
+iuAreaDe=e=>F.find(t=>t.name===(iuPerfilDe(e)===`iu`?`smiu`:`geomatica`))||F[0],

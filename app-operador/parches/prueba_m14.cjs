@@ -11,8 +11,8 @@ let ok = 0, mal = 0; const ver = (n, c, d = '') => { c ? ok++ : mal++; console.l
   await p1.screenshot({ path: __dirname + '/m14_escritorio.png' });
   await p1.locator('a[aria-label="Elegir rol"]').click(); await z(1000);
   ver('El logo lleva a la portada (#/inicio)', p1.url().endsWith('#/inicio') && (await p1.locator('body').innerText()).includes('Personal de campo'));
-  fs.writeFileSync(DIR + '/index.html', idx.replace(/mejoras-m14 \([^)]*\)/, 'mejoras-m15 (prueba)'));
-  await p1.goto(U + '#/despacho'); await z(3000); fs.writeFileSync(DIR + '/index.html', idx.replace(/mejoras-m14 \([^)]*\)/, 'mejoras-m15 (prueba)'));
+  fs.writeFileSync(DIR + '/index.html', idx.replace(/mejoras-m\d+ \([^)]*\)/, 'mejoras-m99 (prueba)'));
+  await p1.goto(U + '#/despacho'); await z(3000); fs.writeFileSync(DIR + '/index.html', idx.replace(/mejoras-m\d+ \([^)]*\)/, 'mejoras-m99 (prueba)'));
   await p1.evaluate(() => window.__iuRevisarVersion()); await z(1500);
   ver('Escritorio: aparece el aviso Actualizar', await p1.locator('.iu13-aviso').isVisible());
   await p1.screenshot({ path: __dirname + '/m14_aviso_escritorio.png' });
