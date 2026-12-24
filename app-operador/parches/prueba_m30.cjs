@@ -13,7 +13,7 @@ const U = process.argv[2], z = ms => new Promise(r => setTimeout(r, ms)); let ok
   const ultimo = f => m.st.puts.filter(r => r.folio === f).slice(-1)[0];
   const editar = async (valor, otra) => { await panel.getByRole('button', { name: 'Editar información' }).click(); await z(500); await canal().selectOption(valor); if (otra) { await z(200); await panel.getByPlaceholder('Escriba el área').fill(otra); } await panel.getByRole('button', { name: 'Guardar cambios' }).click(); await z(2500); };
   // 1) Reporte sin atender y sin canalizar
-  await pg.getByLabel('Origen').selectOption('app'); await pg.getByRole('tab', { name: /^Sin atender/ }).click(); await z(800);
+  await pg.getByRole('radiogroup', { name: 'Origen o proyecto' }).getByRole('radio', { name: /^App de campo/ }).click(); await z(600); await pg.getByRole('tab', { name: /^Sin atender/ }).click(); await z(800);
   await pg.locator('aside[aria-label="Lista de reportes"] button[type=button]').first().click(); await z(1500);
   const f1 = ((await panel.innerText()).match(/IU-[A-Z]+-\d{8}-[A-Z0-9]+/) || [])[0];
   await panel.getByRole('button', { name: 'Editar información' }).click(); await z(500);
