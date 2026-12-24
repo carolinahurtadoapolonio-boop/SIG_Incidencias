@@ -17,6 +17,7 @@ const extras = [hacer('T-A-ABIERTO', 10, 3, false), hacer('T-B-CERRADO-VIEJO', 5
   const paso1 = async () => {
     await pg.getByText('Levantar incidencia').first().click(); await z(1000);
     if (await pg.locator('input[placeholder="Nombre completo"]').count()) { await pg.fill('input[placeholder="Nombre completo"]', 'Prueba Claude'); await pg.getByText('Guardar y continuar').click(); await z(1200); }
+    if (await pg.getByText('¿En qué proyecto trabajas hoy?').count()) { await pg.getByRole('radio', { name: /Predios estratégicos/ }).click(); await pg.getByRole('radio', { name: 'PRI Comité' }).click(); await pg.locator('.iu40-pie button').click(); await z(800); }
     await pg.getByText('Usar la ubicación de este celular').click(); await z(2500);
     await pg.fill('input[placeholder="Ej. Polotitlán"]', 'Popotla'); await pg.fill('input[placeholder="Ej. Viaducto Tlalpan"]', 'Calzada Legaria'); await z(400);
     await pg.getByRole('button', { name: 'Continuar' }).last().click(); await z(1500);

@@ -6,7 +6,7 @@ const U = process.argv[2], z = ms => new Promise(r => setTimeout(r, ms)); let ok
   const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
   const m = crearMock(JSON.parse(JSON.stringify(L))); const err = [];
   const ctx = await b.newContext({ viewport: { width: 412, height: 900 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await ctx.route(/srv1574556/, m.manejar); await ctx.route(/nominatim|openstreetmap|fonts\.g|tile/, r => r.abort());
-  await ctx.addInitScript(() => localStorage.setItem('sobse_iu_ultimo_responsable', JSON.stringify({ funcionario: 'Prueba M35', cargo: '', area: 'smiu' })));
+  await ctx.addInitScript(hoy => localStorage.setItem('sobse_iu_ultimo_responsable', JSON.stringify({ funcionario: 'Prueba M35', cargo: '', area: 'smiu', proyecto: 'predios', subproyecto: 'PRI Comité', proyFecha: hoy })), (()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})());
   let pg = await ctx.newPage(); pg.on('pageerror', e => err.push(e.message)); await pg.goto(U + '#/campo'); await z(5000);
   const body = () => pg.textContent('body');
   const inicio = async (calle) => {

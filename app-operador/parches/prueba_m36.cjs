@@ -56,7 +56,7 @@ const cuatro = t => [...t].filter(c => c.codePointAt(0) > 0xFFFF);
   const cel = await b.newContext({ viewport: { width: 412, height: 900 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await cel.route(/srv1574556/, m.manejar); await cel.route(/nominatim|openstreetmap|tile/, r => r.abort());
   const levantar = async (perfil, calle) => {
     await cel.clearCookies(); const p = await cel.newPage(); p.on('pageerror', e => err.push(e.message));
-    await p.addInitScript(pf => localStorage.setItem('sobse_iu_ultimo_responsable', JSON.stringify({ funcionario: 'Prueba M36', cargo: '', area: 'smiu', perfil: pf })), perfil);
+    await p.addInitScript(pf => localStorage.setItem('sobse_iu_ultimo_responsable', JSON.stringify({ funcionario: 'Prueba M36', cargo: '', area: 'smiu', perfil: pf[0], proyecto: 'predios', subproyecto: 'PRI Comité', proyFecha: pf[1] })), [perfil, (()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})()]);
     await p.goto(U + '#/campo'); await z(5000);
     await p.getByText('Levantar incidencia').first().click(); await z(1200);
     await p.getByRole('tab', { name: 'Coordenadas' }).click(); await p.fill('input[placeholder="19.43260, -99.13320"]', '19.3001, -99.0501'); await p.getByRole('button', { name: 'Fijar', exact: true }).click(); await z(1500);

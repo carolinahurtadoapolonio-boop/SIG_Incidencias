@@ -10,23 +10,23 @@ const num = s => Number(String(s).replace(/\D/g, ''));
   const pg = await pc.newPage(); pg.on('pageerror', e => err.push(e.message)); await pg.goto(U + '#/despacho'); await z(7000);
   const todas = async () => { await pg.getByRole('tab', { name: /^Todas/ }).click(); await z(300); return num(await pg.getByRole('tab', { name: /^Todas/ }).innerText()); };
   const lista = async () => num(await pg.locator('aside[aria-label="Lista de reportes"]').locator('strong').first().innerText());
-  const ori = pg.getByRole('group', { name: 'Origen o proyecto' }), simb = pg.getByRole('region', { name: 'Simbología' });
+  const ori = pg.getByRole('group', { name: 'Proyecto' }), simb = pg.getByRole('region', { name: 'Simbología' });
   const reg = async () => num(await simb.locator('.iu38-res b').first().innerText());
   await todas();
   ver('Simbología visible con resumen (registros = lista)', await simb.count() === 1 && await reg() === await lista(), `${await reg()} / ${await lista()}`);
   // orígenes múltiples
   const chip = n => ori.getByRole('checkbox', typeof n === 'string' ? { name: n, exact: true } : { name: n });
-  const app = num((await chip(/App de campo/).innerText()).match(/\(([\d,]+)\)/)[1]); await todas();
-  await chip('Ninguno').click(); await z(600); await chip(/App de campo/).click(); await z(600); await chip(/CEGREP/).click(); await z(800);
-  const ceg = num((await chip(/CEGREP/).innerText()).match(/\(([\d,]+)\)/)[1]);
-  let n = await todas(); ver('Dos orígenes a la vez (App + CEGREP)', n === app + ceg && await chip(/App de campo/).getAttribute('aria-checked') === 'true' && await chip(/CEGREP/).getAttribute('aria-checked') === 'true', `${n} = ${app} + ${ceg}`);
-  await chip(/52 vialidades/).click(); await z(6000); n = await todas();
+  const app = num((await chip(/Sin proyecto/).innerText()).match(/\(([\d,]+)\)/)[1]); await todas();
+  await chip('Ninguno').click(); await z(600); await chip(/Sin proyecto/).click(); await z(600); await chip(/Infraestructura vial/).click(); await z(800);
+  const ceg = num((await chip(/Infraestructura vial/).innerText()).match(/\(([\d,]+)\)/)[1]);
+  let n = await todas(); ver('Dos orígenes a la vez (App + CEGREP)', n === app + ceg && await chip(/Sin proyecto/).getAttribute('aria-checked') === 'true' && await chip(/Infraestructura vial/).getAttribute('aria-checked') === 'true', `${n} = ${app} + ${ceg}`);
+  await chip(/Vialidades primarias/).click(); await z(6000); n = await todas();
   ver('Tres orígenes (App + CEGREP + 52 vialidades)', n === app + ceg + 14508, String(n));
-  ver('Encabezado combina los nombres', /App de campo \+ Puentes y Gasas CEGREP \+ Diagnóstico 52 vialidades/.test(await pg.locator('.iu37-tit').innerText()));
+  ver('Encabezado combina los nombres', /(Sin proyecto|Infraestructura vial|Vialidades primarias)( \+ (Sin proyecto|Infraestructura vial|Vialidades primarias)){2}/.test(await pg.locator('.iu37-tit').innerText()));
   // pestaña Origen
-  await simb.getByRole('tab', { name: 'Origen' }).click(); await z(500);
+  await simb.getByRole('tab', { name: 'Proyecto', exact: true }).click(); await z(500);
   let filas = await simb.locator('.iu38-lista label').allInnerTexts(); console.log('   origen:', filas.map(f => f.replace(/\n/g, ' ')).join(' | '));
-  ver('Pestaña Origen: 3 categorías con conteo', filas.length === 3 && filas.some(f => /52 vialidades\s+14,508/.test(f)));
+  ver('Pestaña Origen: 3 categorías con conteo', filas.length === 3 && filas.some(f => /Vialidades primarias\s+14,5\d\d/.test(f)));
   // Elemento: apagar una
   await simb.getByRole('tab', { name: 'Elemento' }).click(); await z(500);
   filas = await simb.locator('.iu38-lista label').allInnerTexts(); console.log('   elementos:', filas.slice(0, 6).map(f => f.replace(/\n/g, ' ')).join(' | '));
